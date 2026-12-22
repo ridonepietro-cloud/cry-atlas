@@ -2975,7 +2975,8 @@ function jobOf(ids, name) {
   return { kind: "subset-realign", system: S.sys, name: name, created: new Date().toISOString(), build: S.meta.build, n: ids.length, ids: ids, headers: rows.map(function (r) { return r.header; }),
     classes: rows.map(function (r) { return r.class; }), request: { alignments: ["foldmason-structure", "mafft-sequence"], order_basis: "concatenated A+B MAFFT", pipeline: "node-msa", spring: "requested" }, frame_when_saved: S.frame };
 }
-function cap(name) { try { return window.claude && window.claude.use ? window.claude.use(name).catch(function () { return null; }) : Promise.resolve(null); } catch (e) { return Promise.resolve(null); } }
+var webDownloads = { save: function (o) { var u = URL.createObjectURL(new Blob([o.data], { type: "text/plain;charset=utf-8" })), a = document.createElement("a"); a.href = u; a.download = o.filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000); return Promise.resolve(); } };
+function cap(name) { if (!window.claude && name === "downloads") return Promise.resolve(webDownloads); try { return window.claude && window.claude.use ? window.claude.use(name).catch(function () { return null; }) : Promise.resolve(null); } catch (e) { return Promise.resolve(null); } }
 function copyViaTextarea(text) {                                 // fallback for views where the async clipboard is blocked (sandboxed frames): a selected textarea and the copy command, inside the click
   try {
     var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
