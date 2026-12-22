@@ -24,7 +24,8 @@ CODES = [("cry", "Cry", "3-domain Cry toxins"), ("app", "App", "alpha-helical pe
          ("mcf", "Mcf", "Mcf-like toxins"), ("mpf", "Mpf", "MAC / perforin family"), ("mpp", "Mpp", "ETX / MTX2-type proteins"), ("mtx", "Mtx", "Mtx1-like proteins"),
          ("pra", "Pra", "Photorhabdus insect-related toxin A"), ("prb", "Prb", "Photorhabdus insect-related toxin B"), ("spp", "Spp", "sphaericolysin-like proteins"),
          ("tpp", "Tpp", "Toxin_10 (Bin) family"), ("vip", "Vip", "Vip3 proteins"), ("vpa", "Vpa", "Vip2-type component"), ("vpb", "Vpb", "binding component of Vip1/Vip2 and Vip4"),
-         ("xpp", "Xpp", "not yet assigned to a homology group")]
+         ("xpp", "Xpp", "not yet assigned to a homology group"),
+         ("all", "All", "every entry of every class in one alignment")]
 CODES = [c for c in CODES if os.path.exists(os.path.join(SITE, "data", c[0], "meta.json"))]
 ORIG = {"cry": 670}
 N = {c: json.load(open(os.path.join(SITE, "data", c, "meta.json"), encoding="utf-8"))["n_rows"] for c, _, _ in CODES}
@@ -34,9 +35,11 @@ rep_re(r"<h1>Cry Atlas <span class=\"stamp\" style=\"font-weight:400\">[^<]*</sp
        '<h1>BPPRC Atlas <span class="stamp" style="font-weight:400">bacterial pesticidal proteins of the BPPRC database</span></h1>')
 btn = "".join('      <button role="tab" aria-selected="%s" data-sys="%s" title="%s: %s, %d distinct sequences">%s</button>\n' % ("true" if c == "cry" else "false", c, n, d, N[c], n) for c, n, d in CODES)
 rep_re(r'<nav class="tabs" role="tablist" aria-label="System" id="sysTabs">.*?</nav>', '<nav class="tabs" role="tablist" aria-label="System" id="sysTabs" style="flex-wrap:wrap">\n' + btn + '    </nav>')
-packs = ", ".join('%s: { sys: "%s", dir: "%s", label: "%s (BPPRC %s class)" }' % (c, c, c, "Cry toxins" if c == "cry" else n + " proteins", n) for c, n, d in CODES)
+packs = ", ".join('%s: { sys: "%s", dir: "%s", label: "%s (BPPRC %s class)" }' % (c, c, c, "Cry toxins" if c == "cry" else "All proteins" if c == "all" else n + " proteins", "every" if c == "all" else n) for c, n, d in CODES)
 rep('var PACKS = { cry: { sys: "cry", dir: "cry", label: "Cry toxins (BPPRC Cry class)" } };\nvar SYSNAMES = ["cry"], DEFPACK = {};',
     'var PACKS = { %s };\nvar SYSNAMES = Object.keys(PACKS), DEFPACK = {};' % packs)
+# the All tab has one family chip per class (16): a colour of its own for each
+rep('var pal = ["c-fam", "c-fam2",', 'if (PACK === "all") fams.forEach(function (c, i) { FAMTOK[c] = "c-fam" + (i ? i + 1 : ""); });\n  var pal = ["c-fam", "c-fam2",')
 rep('document.documentElement.setAttribute("data-sys", SYS);', 'document.documentElement.setAttribute("data-sys", "cry");')
 # 'Cry only' behaviour -> every class tab
 t = t.replace('SYS === "cry"', 'CRYSYS').replace('SYS !== "cry"', '!CRYSYS')

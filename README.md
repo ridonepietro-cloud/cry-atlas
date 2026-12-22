@@ -21,6 +21,11 @@ Alignments, structure models, contacts, genome maps, and (for classes with at le
 some module labels are approximate. They have no species tree, activity data or Cry-specific layers. Mtx and Spp have no trees; Mcf has a structure for 1 of 6 entries.
 Pipeline: `scripts/bp/`.
 
+## The All tab
+All 1,012 entries of the 16 classes in one alignment: the class alignments (structure-based and sequence-based) merged with MAFFT `--merge`. The classes include unrelated
+protein folds, so columns are only comparable between related proteins. Every entry is shown as a single module, its contacts and NODE residues are those of its own class
+tab, and the tab has no trees or ancestors.
+
 ## Layout
 | folder | content |
 |---|---|
