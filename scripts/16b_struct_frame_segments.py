@@ -37,6 +37,7 @@ for k, n in enumerate(NAMES):
                 if ln.startswith("ATOM") and a + 1 <= int(ln[22:26]) <= b + 1: keep.append(ln)
             open(os.path.join(d, rid + ".pdb"), "w", newline="\n").write("".join(keep) + "END\n"); cand.append(rid)
     plan[n] = cand; print(n, "segment structures:", len(cand), "of", len(rng[n]), "rows", flush=True)
+    if len(cand) < 2: continue
     sh.append('W="$HOME/fm_cry_seg/%d"; rm -rf "$W"; mkdir -p "$W/out"; cp -r "$SRC/pdb_%d" "$W/pdb"; cd "$W"; "$FM" easy-msa pdb out/core tmp --report-mode 1 --threads %d > fm.log 2>&1; echo "seg %d rc=$?" >> "$SRC/fm_done.txt"; grep -m1 "Average MSA LDDT" fm.log >> "$SRC/fm_done.txt"; cp out/core_aa.fa "$SRC/fm_aa_%d.fa"; rm -rf tmp' % (k, k, THREADS, k, k))
 open(os.path.join(AL, "fm_done.txt"), "w").write("")
 p = os.path.join(AL, "run_fm.sh"); open(p, "w", newline="\n").write("\n".join(sh) + "\n")
@@ -45,7 +46,7 @@ print(open(os.path.join(AL, "fm_done.txt")).read(), flush=True)
 sh = [MAFFT_HEAD, 'cd "%s"' % wsl(AL)]; seqs = {}; ok = {}
 for k, n in enumerate(NAMES):
     seqs[n] = {rid: seq[rid][a:b + 1] for rid, (a, b) in rng[n].items()}
-    fm = collections.OrderedDict((h.split()[0].replace(".pdb", ""), s.upper()) for h, s in CC.read_fasta(os.path.join(AL, "fm_aa_%d.fa" % k)))
+    fm = collections.OrderedDict((h.split()[0].replace(".pdb", ""), s.upper()) for h, s in CC.read_fasta(os.path.join(AL, "fm_aa_%d.fa" % k))) if len(plan[n]) >= 2 else {}
     ok[n] = {i: s for i, s in fm.items() if i in seqs[n] and s.replace("-", "") == seqs[n][i]}
     bad = [i for i in fm if i not in ok[n]]; rest = [(i, s) for i, s in seqs[n].items() if i not in ok[n]]
     print(n, "FoldMason rows equal to their segment:", len(ok[n]), "differ:", len(bad), "added with MAFFT:", len(rest), flush=True)
@@ -53,6 +54,7 @@ for k, n in enumerate(NAMES):
         for i, s in ok[n].items(): f.write(">%s\n%s\n" % (i, s))
     with open(os.path.join(AL, "rest_%d.faa" % k), "w", newline="\n") as f:
         for i, s in rest: f.write(">%s\n%s\n" % (i, s))
+    if not ok[n]: sh.append("$M --localpair --maxiterate 100 --thread %d rest_%d.faa > all_%d.aln 2> add_%d.log" % (THREADS, k, k, k) if len(rest) > 1 else "cp rest_%d.faa all_%d.aln" % (k, k)); continue
     sh.append("$M --add rest_%d.faa --thread %d fm_ok_%d.fa > all_%d.aln 2> add_%d.log" % (k, THREADS, k, k, k) if rest else "cp fm_ok_%d.fa all_%d.aln" % (k, k))
 p = os.path.join(AL, "run_add.sh"); open(p, "w", newline="\n").write("\n".join(sh) + "\n")
 subprocess.run(["wsl", "-e", "bash", wsl(p)], check=True)

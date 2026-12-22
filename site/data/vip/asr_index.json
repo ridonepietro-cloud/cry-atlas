@@ -1,0 +1,25 @@
+{
+"pack": "vip",
+"sets": {
+"struct_A": {
+"key": "struct_A",
+"file": "asr_struct_A.json",
+"nodes": 120,
+"leaves": 121,
+"columns": 797,
+"bytes": 310015,
+"tree_model": "LG+G4",
+"indel": "PSP"
+},
+"seq_A": {
+"key": "seq_A",
+"file": "asr_seq_A.json",
+"nodes": 120,
+"leaves": 121,
+"columns": 790,
+"bytes": 307806,
+"tree_model": "LG+G4",
+"indel": "PSP"
+}
+}
+}

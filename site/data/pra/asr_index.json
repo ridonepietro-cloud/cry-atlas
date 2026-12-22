@@ -1,0 +1,25 @@
+{
+"pack": "pra",
+"sets": {
+"seq_A": {
+"key": "seq_A",
+"file": "asr_seq_A.json",
+"nodes": 8,
+"leaves": 9,
+"columns": 142,
+"bytes": 5248,
+"tree_model": "LG+G4",
+"indel": "PSP"
+},
+"struct_A": {
+"key": "struct_A",
+"file": "asr_struct_A.json",
+"nodes": 8,
+"leaves": 9,
+"columns": 147,
+"bytes": 5370,
+"tree_model": "LG+G4",
+"indel": "PSP"
+}
+}
+}

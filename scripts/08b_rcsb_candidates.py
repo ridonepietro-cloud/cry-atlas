@@ -32,7 +32,7 @@ for k in range(0, len(accs), 150):
     except Exception as e:
         print("  uniprot chunk", k, "error", str(e)[:100], flush=True)
 print("by UniProt accession:", len(cand), flush=True)
-for term in ("delta-endotoxin", "pesticidal crystal protein", "insecticidal crystal protein", "Cry toxin Bacillus thuringiensis", "Cry1Ac", "Cry3Aa", "Cry2Aa", "Cry4Ba", "Cry5B", "Cry8", "Cry11Aa", "Cry1Ca", "Cry1Fa", "Cry1Ba", "Cry7", "Cry34", "protoxin crystal Bacillus thuringiensis"):
+for term in ("delta-endotoxin", "pesticidal crystal protein", "insecticidal crystal protein", "Cry toxin Bacillus thuringiensis", "Cry1Ac", "Cry3Aa", "Cry2Aa", "Cry4Ba", "Cry5B", "Cry8", "Cry11Aa", "Cry1Ca", "Cry1Fa", "Cry1Ba", "Cry7", "Cry34", "protoxin crystal Bacillus thuringiensis") if not os.environ.get("CRY_PDBTERMS") else os.environ["CRY_PDBTERMS"].split("|"):
     try:
         for r in search({"type": "terminal", "service": "full_text", "parameters": {"value": term}}, rows=300): add(r if isinstance(r, str) else r["identifier"], "text:" + term)
     except Exception as e:

@@ -1,0 +1,25 @@
+{
+"pack": "tpp",
+"sets": {
+"seq_A": {
+"key": "seq_A",
+"file": "asr_seq_A.json",
+"nodes": 31,
+"leaves": 32,
+"columns": 469,
+"bytes": 50031,
+"tree_model": "LG+G4",
+"indel": "PSP"
+},
+"struct_A": {
+"key": "struct_A",
+"file": "asr_struct_A.json",
+"nodes": 31,
+"leaves": 32,
+"columns": 464,
+"bytes": 49585,
+"tree_model": "LG+G4",
+"indel": "PSP"
+}
+}
+}

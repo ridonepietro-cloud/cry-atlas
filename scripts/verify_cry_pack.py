@@ -12,7 +12,7 @@ import os, sys, json, base64, struct, collections, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cry_common import *
 import cry_core as CC
-D = os.path.join(SITE, "data", "cry"); fails = []; ALL = "--all" in sys.argv
+D = os.path.join(SITE, "data", os.environ.get("CRY_PACK", "cry")); fails = []; ALL = "--all" in sys.argv
 
 
 def chk(name, ok, detail=""):

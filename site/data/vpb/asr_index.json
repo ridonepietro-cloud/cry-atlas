@@ -1,0 +1,25 @@
+{
+"pack": "vpb",
+"sets": {
+"struct_A": {
+"key": "struct_A",
+"file": "asr_struct_A.json",
+"nodes": 24,
+"leaves": 25,
+"columns": 1056,
+"bytes": 83882,
+"tree_model": "LG+G4",
+"indel": "PSP"
+},
+"seq_A": {
+"key": "seq_A",
+"file": "asr_seq_A.json",
+"nodes": 24,
+"leaves": 25,
+"columns": 1037,
+"bytes": 82432,
+"tree_model": "LG+G4",
+"indel": "PSP"
+}
+}
+}

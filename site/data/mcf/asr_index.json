@@ -1,0 +1,15 @@
+{
+"pack": "mcf",
+"sets": {
+"struct_A": {
+"key": "struct_A",
+"file": "asr_struct_A.json",
+"nodes": 5,
+"leaves": 6,
+"columns": 3017,
+"bytes": 60291,
+"tree_model": "LG+G4",
+"indel": "PSP"
+}
+}
+}

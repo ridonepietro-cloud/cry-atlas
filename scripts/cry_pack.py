@@ -17,7 +17,7 @@ from cry_common import SITE
 import cry_core as CC
 from cry_core import TYPES, SUBS, col_index, b64, pack_contacts, chain_records, runs_of
 
-BUNDLE_ROWS = 6
+BUNDLE_ROWS = int(os.environ.get("CRY_BUNDLE_ROWS", "6"))
 NODE_MIN = 5                                                     # a strict NODE column needs inter-module contacts in at least this many models
 
 

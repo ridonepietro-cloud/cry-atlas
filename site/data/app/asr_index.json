@@ -1,0 +1,25 @@
+{
+"pack": "app",
+"sets": {
+"struct_A": {
+"key": "struct_A",
+"file": "asr_struct_A.json",
+"nodes": 12,
+"leaves": 13,
+"columns": 520,
+"bytes": 22612,
+"tree_model": "LG+G4",
+"indel": "PSP"
+},
+"seq_A": {
+"key": "seq_A",
+"file": "asr_seq_A.json",
+"nodes": 12,
+"leaves": 13,
+"columns": 534,
+"bytes": 23177,
+"tree_model": "LG+G4",
+"indel": "PSP"
+}
+}
+}

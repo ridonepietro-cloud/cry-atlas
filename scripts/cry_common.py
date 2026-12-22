@@ -3,7 +3,7 @@ import os, sys, json, time, threading, urllib.request, urllib.error, urllib.pars
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CRY = os.path.dirname(HERE)                                  # cry_atlas
-DATA = os.path.join(CRY, "data"); WORK = os.path.join(CRY, "work"); SITE = os.path.join(CRY, "site"); DOCS = os.path.join(CRY, "docs")
+DATA = os.environ.get("CRY_DATA") or os.path.join(CRY, "data"); WORK = os.environ.get("CRY_WORK") or os.path.join(CRY, "work"); SITE = os.path.join(CRY, "site"); DOCS = os.path.join(CRY, "docs")
 for d in (DATA, WORK, SITE, DOCS):
     os.makedirs(d, exist_ok=True)
 # raw structure downloads (hundreds of MB, re-downloadable from the manifests): outside the project folder

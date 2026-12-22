@@ -1,6 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cry Atlas</title>
+<title>BPPRC Atlas</title>
+<meta name="claude:search" content="Atlas of the bacterial pesticidal proteins of the BPPRC database, one tab per class from Cry to Xpp. A reader browses alignments, 3D structure models, residue contacts, domains, trees, reconstructed ancestors and genome maps. Also a Bt toxin browser.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -615,13 +616,29 @@ html[data-main="trees"] #msaPanel { height: max(640px, calc(100vh - 100px)); }
 .domcard td.num, .domcard th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .domcard .dc-sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
 html[data-sys="cry"] #fpToggle, html[data-sys="cry"] #fpPanel, html[data-sys="cry"] [data-c="hyd"], html[data-sys="cry"] [data-c="hydw"], html[data-sys="cry"] [data-c="hydx"], html[data-sys="cry"] [data-scope="inter"], html[data-sys="cry"] [data-layer="plug"], html[data-sys="cry"] #plugFilter { display: none !important; }
+html[data-pack]:not([data-pack="cry"]) #stBtn, html[data-pack]:not([data-pack="cry"]) [data-layer="marks"] { display: none !important; }
 </style>
 
 <div id="app">
   <header class="bar pad">
-    <h1>Cry Atlas <span class="stamp" style="font-weight:400">3-domain insecticidal proteins of the BPPRC database</span></h1>
-    <nav class="tabs" role="tablist" aria-label="System" id="sysTabs">
-      <button role="tab" aria-selected="true" data-sys="cry" title="Cry toxins: every sequence of the Cry class of bpprc-db.org with its structure models, domains, contacts, trees and genome maps">Cry toxins</button>
+    <h1>BPPRC Atlas <span class="stamp" style="font-weight:400">bacterial pesticidal proteins of the BPPRC database</span></h1>
+    <nav class="tabs" role="tablist" aria-label="System" id="sysTabs" style="flex-wrap:wrap">
+      <button role="tab" aria-selected="true" data-sys="cry" title="Cry: 3-domain Cry toxins, 670 distinct sequences">Cry</button>
+      <button role="tab" aria-selected="false" data-sys="app" title="App: alpha-helical pesticidal proteins, 13 distinct sequences">App</button>
+      <button role="tab" aria-selected="false" data-sys="cyt" title="Cyt: Cyt toxins, 33 distinct sequences">Cyt</button>
+      <button role="tab" aria-selected="false" data-sys="gpp" title="Gpp: aegerolysin-like proteins, 7 distinct sequences">Gpp</button>
+      <button role="tab" aria-selected="false" data-sys="mcf" title="Mcf: Mcf-like toxins, 6 distinct sequences">Mcf</button>
+      <button role="tab" aria-selected="false" data-sys="mpf" title="Mpf: MAC / perforin family, 5 distinct sequences">Mpf</button>
+      <button role="tab" aria-selected="false" data-sys="mpp" title="Mpp: ETX / MTX2-type proteins, 44 distinct sequences">Mpp</button>
+      <button role="tab" aria-selected="false" data-sys="mtx" title="Mtx: Mtx1-like proteins, 2 distinct sequences">Mtx</button>
+      <button role="tab" aria-selected="false" data-sys="pra" title="Pra: Photorhabdus insect-related toxin A, 9 distinct sequences">Pra</button>
+      <button role="tab" aria-selected="false" data-sys="prb" title="Prb: Photorhabdus insect-related toxin B, 9 distinct sequences">Prb</button>
+      <button role="tab" aria-selected="false" data-sys="spp" title="Spp: sphaericolysin-like proteins, 3 distinct sequences">Spp</button>
+      <button role="tab" aria-selected="false" data-sys="tpp" title="Tpp: Toxin_10 (Bin) family, 32 distinct sequences">Tpp</button>
+      <button role="tab" aria-selected="false" data-sys="vip" title="Vip: Vip3 proteins, 121 distinct sequences">Vip</button>
+      <button role="tab" aria-selected="false" data-sys="vpa" title="Vpa: Vip2-type component, 17 distinct sequences">Vpa</button>
+      <button role="tab" aria-selected="false" data-sys="vpb" title="Vpb: binding component of Vip1/Vip2 and Vip4, 25 distinct sequences">Vpb</button>
+      <button role="tab" aria-selected="false" data-sys="xpp" title="Xpp: not yet assigned to a homology group, 16 distinct sequences">Xpp</button>
     </nav>
     <button class="chip" id="stBtn" aria-pressed="false" title="GTDB species tree of the species that BPPRC / NCBI name as source of the Cry entries, with one ring per Cry class; a click on a box lists the entries of that species and class and opens their structures">Species tree</button>
     <span class="stamp" id="stamp"></span>
@@ -640,7 +657,7 @@ html[data-sys="cry"] #fpToggle, html[data-sys="cry"] #fpPanel, html[data-sys="cr
   <div class="pad"><div id="cladeCard" hidden></div></div>
   <section class="tools pad" aria-label="View controls">
     <div class="trow">
-      <div class="grp" id="mainGrp" hidden><span class="lbl">View</span><div class="seg" id="mainSeg" role="group" aria-label="Main view"><button data-main="msa" aria-pressed="true">Alignment</button><button data-main="trees" aria-pressed="false" title="Maximum-likelihood trees of MotA, MotB and the concatenation, and the A-versus-B tanglegram">Trees</button></div>
+      <div class="grp" id="mainGrp" hidden><span class="lbl">View</span><div class="seg" id="mainSeg" role="group" aria-label="Main view"><button data-main="msa" aria-pressed="true">Alignment</button><button data-main="trees" aria-pressed="false" title="Maximum-likelihood trees of the full protein and of each module, and tanglegrams between them">Trees</button></div>
         <button class="chip" id="treeWinBtn" aria-pressed="false" title="Draw the tree of the entries in the alignment beside the rows (rows take the order of the tree; with Order = Name the tree keeps its own order and a line joins each tip to its row)">Tree window</button></div>
       <div class="grp"><span class="lbl">Alignment</span>
         <div class="seg" id="frameSeg" role="group" aria-label="Alignment frame"><button data-frame="struct" aria-pressed="true">Structure</button><button data-frame="seq" aria-pressed="false">Sequence</button><button data-frame="prev" aria-pressed="false" hidden>Earlier Core</button><button data-frame="linsi" aria-pressed="false" hidden>MAFFT merge</button><button data-frame="fold" aria-pressed="false" hidden>Structure alignment</button></div><span class="dlsplit"><button class="btn" id="dlFa" title="Download the alignment on show (entries and columns on show, rows in the order shown) as a FASTA file (saved as .fasta.txt: the download feature accepts only a few extensions; rename it to .fasta if you like)">↓ FASTA</button><button class="btn" id="dlFaMenu" aria-haspopup="menu" aria-expanded="false" aria-label="More FASTA choices" title="One subunit only, sequences without gaps, ticked entries only">▾</button></span></div>
@@ -814,8 +831,8 @@ var KIND_SUBS = [[0, 0], [1, 1], [0, 0], [0, 1], [1, 1], [0, 0]];       // conta
 var KIND_NAMES = ["same chain", "same chain", "next protomer", "A:B", "B:B", "non-neighbour protomer"];
 var HINT = "Hover a residue. Click an entry name for its structure and a residue for its partners; tick the boxes to pick entries.";
 var TOP = 50, BOT = 60, NAMES_FONT = "12px 'IBM Plex Sans', system-ui, sans-serif", MONO = "'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace";
-var PACKS = { cry: { sys: "cry", dir: "cry", label: "Cry toxins (BPPRC Cry class)" } };
-var SYSNAMES = ["cry"], DEFPACK = {};
+var PACKS = { cry: { sys: "cry", dir: "cry", label: "Cry toxins (BPPRC Cry class)" }, app: { sys: "app", dir: "app", label: "App proteins (BPPRC App class)" }, cyt: { sys: "cyt", dir: "cyt", label: "Cyt proteins (BPPRC Cyt class)" }, gpp: { sys: "gpp", dir: "gpp", label: "Gpp proteins (BPPRC Gpp class)" }, mcf: { sys: "mcf", dir: "mcf", label: "Mcf proteins (BPPRC Mcf class)" }, mpf: { sys: "mpf", dir: "mpf", label: "Mpf proteins (BPPRC Mpf class)" }, mpp: { sys: "mpp", dir: "mpp", label: "Mpp proteins (BPPRC Mpp class)" }, mtx: { sys: "mtx", dir: "mtx", label: "Mtx proteins (BPPRC Mtx class)" }, pra: { sys: "pra", dir: "pra", label: "Pra proteins (BPPRC Pra class)" }, prb: { sys: "prb", dir: "prb", label: "Prb proteins (BPPRC Prb class)" }, spp: { sys: "spp", dir: "spp", label: "Spp proteins (BPPRC Spp class)" }, tpp: { sys: "tpp", dir: "tpp", label: "Tpp proteins (BPPRC Tpp class)" }, vip: { sys: "vip", dir: "vip", label: "Vip proteins (BPPRC Vip class)" }, vpa: { sys: "vpa", dir: "vpa", label: "Vpa proteins (BPPRC Vpa class)" }, vpb: { sys: "vpb", dir: "vpb", label: "Vpb proteins (BPPRC Vpb class)" }, xpp: { sys: "xpp", dir: "xpp", label: "Xpp proteins (BPPRC Xpp class)" } };
+var SYSNAMES = Object.keys(PACKS), DEFPACK = {};
 function packOf(sys) {                                          // data pack that a system tab opens: the last one used in that system, else the default / first one
   var last = store("packs") || {}, p = last[sys], lg = store("pack");
   if (p in PACKS && PACKS[p].sys === sys) return p;
@@ -830,7 +847,7 @@ var PACK = (function () {                                       // data pack of 
   if (SYSNAMES.indexOf(h) >= 0) return packOf(h) || "cry";
   return (SYSNAMES.indexOf(s) >= 0 && packOf(s)) || "cry";
 })();
-var SYS = PACKS[PACK].sys;                                      // fit | git | ms | piezo (what differs between the systems of the tab bar)
+var SYS = PACKS[PACK].sys, CRYSYS = true;                                      // fit | git | ms | piezo (what differs between the systems of the tab bar)
 var MODNAME = { 1: "N", 2: "REG", 3: "CHNK", 4: "OUT", 5: "ION", 6: "ADAP", 7: "PGB", 8: "REG+CHNK" };
 
 var S = {                                                  // application state
@@ -877,7 +894,7 @@ var AA_COL = ["#4e79a7", "#8f6fb5", "#59a14f", "#e15759", "#f28e2b", "#9c9c9c"];
 var FAMTOK = { GldLM: "c-fam", TolQR: "c-fam2", ExbBD: "c-fam3", Unclassified: "c-fam4" };
 function famColor(r) { var fc = ftColour(r); if (fc) return fc; return r && r.class === "CHUNKY" ? T["c-chunky"] : r && r.class === "COMPACT" ? T["c-compact"] : T[FAMTOK[r && r.class] || "c-fam4"]; }
 function sysUi() {                                         // everything that differs between the systems of the tab bar (called once, after the pack is loaded)
-  document.documentElement.setAttribute("data-sys", SYS); try { var lp0 = store("packs") || {}; if (lp0[SYS] !== PACK) { lp0[SYS] = PACK; store("packs", lp0); } store("sys", SYS); } catch (e) { }
+  document.documentElement.setAttribute("data-sys", "cry"); document.documentElement.setAttribute("data-pack", PACK); try { var lp0 = store("packs") || {}; if (lp0[SYS] !== PACK) { lp0[SYS] = PACK; store("packs", lp0); } store("sys", SYS); } catch (e) { }
   document.querySelectorAll("#sysTabs button").forEach(function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-sys") === SYS)); });
   if (SYS === "fit") return;
   MODNAME = {}; Object.keys(S.meta.module_ids || {}).forEach(function (k) { MODNAME[k] = S.meta.module_ids[k]; });
@@ -911,7 +928,7 @@ function sysUi() {                                         // everything that di
     var os = $("orderSel"); if (os) { var ob = os.querySelector('option[value="B"]'); if (ob) ob.remove(); os.querySelector('option[value="tree"]').textContent = "Tree order"; var oa = os.querySelector('option[value="A"]'); if (oa) oa.remove(); }
     document.querySelectorAll('[data-scope="intra"]').forEach(function (b) { b.textContent = "Within a protomer"; });
     document.querySelectorAll('[data-scope="inter"]').forEach(function (b) { b.textContent = "Between protomers"; });
-    if (SYS === "cry") { document.querySelectorAll('[data-scope="intra"]').forEach(function (b) { b.textContent = "Contacts"; b.title = "All stored contacts of the toxin chain (side-chain contacts, and every contact that joins two domains)"; }); }
+    if (CRYSYS) { document.querySelectorAll('[data-scope="intra"]').forEach(function (b) { b.textContent = "Contacts"; b.title = "All stored contacts of the toxin chain (side-chain contacts, and every contact that joins two domains)"; }); }
   }
   var sp = document.querySelector('#viewSeg [data-view="sep"]'); if (sp) sp.title = subName("A") + " and " + subName("B") + " in two windows";
   var pr = document.querySelector('#viewSeg [data-view="pair"]'); if (pr) pr.title = "One window with the " + subName("A") + " and " + subName("B") + " chains that touch";
@@ -1254,7 +1271,7 @@ function renderOvPanel() {
   h += '<div class="sub chips"><span class="muted">interaction type:</span>' + types.map(function (t) { return ovChip("con.types." + t, TYPE_LABEL[t], "var(--t-" + t.toLowerCase() + ")"); }).join("") + "</div>";
   h += '<div class="sub chips">' + ovChip("mcmc", "Include backbone–backbone (MC:MC)", null, "Same switch as the Partners toolbar chip: MC:MC contacts are hidden by default") + "</div>";
   h += '<div class="note">Each enabled type has its own fixed position inside the residue cell. Filled dot = inter-chain contact, ring = intra-chain contact, filled with a dark outline = both. Taller rows give larger dots.</div>';
-  if ((S.meta.marks || []).length) h += "<h3>" + (SYS === "cry" ? "Marked sites (ligand contacts, nematode signature)" : "Pivot points inferred from the mechanism") + "</h3>";
+  if ((S.meta.marks || []).length) h += "<h3>" + (CRYSYS ? "Marked sites" : "Pivot points inferred from the mechanism") + "</h3>";
   (S.meta.marks || []).forEach(function (m) {
     h += '<div class="mk"><span class="star" style="color:' + m.color + '">' + (m.glyph === "diamond" ? "\u25C6" : "\u2605") + '</span><b>' + esc(m.label) + "</b>" + ovChip("marks." + m.id + ".on", m.glyph === "diamond" ? "diamond" : "star", null, m.note) + (m.cols ? "" : ovChip("marks." + m.id + ".guide", "guide line", null, "Dashed vertical line at the marked column")) +
       '<span class="muted">' + esc(m.note.split(":")[0]) + "</span></div>";
@@ -2478,7 +2495,7 @@ function renderCladeCard() {
   });
 }
 function lkEntryHTML(r) {
-  if (SYS === "cry") return ftEntryHTML(r);                                    // inspector section: the same entry in the group tab (from the IRM tab) or in the IRM tree (from a group tab)
+  if (CRYSYS) return ftEntryHTML(r);                                    // inspector section: the same entry in the group tab (from the IRM tab) or in the IRM tree (from a group tab)
   var d = LK.data; if (!d || !r) return "";
   if (SYS === "irm") {
     var items = []; Object.keys(d.packs).forEach(function (pk) { var f = d.packs[pk].fwd[r.id]; if (f) f.forEach(function (rid) { items.push('<button class="chip" data-lkgo="' + pk + ":" + rid + '" title="' + esc(d.packs[pk].label + ": " + d.packs[pk].feat) + '">' + esc(d.packs[pk].short) + " · " + esc(rid) + " ↗</button>"); }); });
@@ -2497,7 +2514,7 @@ function lkWire(el) {
 
 /* ---------------------------------------------------------------- IRM features (2026-10-30): colour by core architecture / sub-architecture / N and C appendage class, filter chips, summary window, clade-card and inspector lines (data/irm/features.json, build_irm_features_20261030.py) */
 var FT = { data: null, load: null, by: {}, key: "class", off: {}, open: false, tab: "arch", pos: null, big: false, wired: false, sg: {}, app: null, appPdb: {}, appCol: "conf", v3: null };
-function ftOn() { var ft0 = S.meta && (S.meta.irm || S.meta.cry); return (SYS === "irm" || SYS === "cry") && !!(ft0 && ft0.features); }
+function ftOn() { var ft0 = S.meta && (S.meta.irm || S.meta.cry); return (SYS === "irm" || CRYSYS) && !!(ft0 && ft0.features); }
 function ftSave() { store("ft", { key: FT.key, off: FT.off, pos: FT.pos, big: FT.big, tab: FT.tab }); }
 function ftVal(r, k) { return (r && r[k]) || "n/a"; }
 function ftColour(r) {                                             // colour of an entry under the colour-by attribute; null = colour by group (default)
@@ -2505,7 +2522,7 @@ function ftColour(r) {                                             // colour of 
   var a = FT.by[FT.key], v = a && a.v[ftVal(r, FT.key)]; return v ? v.colour : "#c8c8c8";
 }
 function ftHidden(r) {                                             // true when a filter chip of the colour-by bar hides the entry
-  if (!FT.data || (SYS !== "irm" && SYS !== "cry")) return false;
+  if (!FT.data || (SYS !== "irm" && !CRYSYS)) return false;
   for (var k in FT.off) { var o = FT.off[k]; if (o && o[ftVal(r, k)]) return true; }
   return false;
 }
@@ -2553,7 +2570,7 @@ function ftCardHTML(ids) {                                          // rows of t
 }
 function ftEntryHTML(r) {                                           // inspector section of an entry
   if (!FT.data || !r) return "";
-  var h = "<section><h2>" + (SYS === "cry" ? "Attributes of the entry" : "Core architecture and appendages") + "</h2><div style='display:flex;flex-direction:column;gap:3px'>";
+  var h = "<section><h2>" + (CRYSYS ? "Attributes of the entry" : "Core architecture and appendages") + "</h2><div style='display:flex;flex-direction:column;gap:3px'>";
   FT.data.attrs.forEach(function (a) {
     var v = a.v[ftVal(r, a.key)] || { id: "n/a", label: "n/a", colour: "#c8c8c8" };
     h += "<div><span class='muted' style='display:inline-block;min-width:130px'>" + esc(a.short) + "</span><span class='chip' style='cursor:default'><i style='background:" + v.colour + "'></i>" + esc(v.label) + "</span></div>";
@@ -8857,6 +8874,7 @@ a.aw-home { text-decoration: none; display: inline-flex; align-items: center; co
     "NODE-MSA Atlas": "Stator motors (FIT and GIT), mechanosensitive and PIEZO channels, the IRM superfamily and FliC flagellins.",
     "Prestin Atlas": "Prestin (SLC26A5), the motor protein of the outer hair cell, across mammals, with its SLC26 / SulP relatives.",
     "Cry Atlas": "The Cry class of three-domain insecticidal proteins listed by the BPPRC database.",
+    "BPPRC Atlas": "The pesticidal proteins of the BPPRC database, by structural class.",
     "Piezo Atlas": "PIEZO1 and PIEZO2, the large trimeric channels that sense membrane tension in animal cells, and their homologs.",
     "MS Channel Atlas": "The bacterial mechanosensitive channels MscL and MscS, with related channels from a few other organisms.",
     "IRM Superfamily Atlas": "The ion-driven rotary motors and their relatives."

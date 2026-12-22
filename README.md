@@ -1,7 +1,9 @@
-# Cry Atlas
+# BPPRC Atlas
 
-An interactive atlas of the **670 distinct Cry toxin sequences** (795 names) of the Cry class of the
-[Bacterial Pesticidal Protein Resource Center](https://www.bpprc-db.org/) (BPPRC), downloaded 2026-11-24.
+An interactive atlas of the bacterial pesticidal proteins of the
+[Bacterial Pesticidal Protein Resource Center](https://www.bpprc-db.org/) (BPPRC): one tab per class, **1,012 distinct sequences in 16 classes**
+(Cry 670; App 13, Cyt 33, Gpp 7, Mcf 6, Mpf 5, Mpp 44, Mtx 2, Pra 9, Prb 9, Spp 3, Tpp 32, Vip 121, Vpa 17, Vpb 25, Xpp 16).
+Cry was downloaded 2026-11-24, the other classes 2026-12-22.
 
 **Live page:** https://ridonepietro-cloud.github.io/cry-atlas/ (opens `site/index.html`)
 
@@ -14,10 +16,15 @@ of the whole toxin and of each domain (with a tanglegram to compare them), genom
 The page is a derivative of the NODE-MSA Atlas viewer (3Dmol.js for the structures). It was made for the claude.ai artifact runtime; as a static site on GitHub Pages the
 functions that need that runtime (saved subsets, curation, comments, the save-file dialog) are inactive. Everything else runs in the browser.
 
+## The other class tabs
+Alignments, structure models, contacts, genome maps, and (for classes with at least 4 sequences) trees and ancestors. Their domains are Pfam domains, not BPPRC annotations, so
+some module labels are approximate. They have no species tree, activity data or Cry-specific layers. Mtx and Spp have no trees; Mcf has a structure for 1 of 6 entries.
+Pipeline: `scripts/bp/`.
+
 ## Layout
 | folder | content |
 |---|---|
-| `site/` | the page (`index.html`) and its data pack `site/data/cry/` (rows, alignments, contacts, structure bundles, trees, genome maps, ancestors when present) |
+| `site/` | the page (`index.html`) and one data pack per class in `site/data/<class>/` (rows, alignments, contacts, structure bundles, trees, genome maps, ancestors when present) |
 | `scripts/` | the numbered pipeline (see `docs/README_CRY_ATLAS.md` for the run order and the decisions), the pack writer `cry_pack.py`, the verifier `verify_cry_pack.py`, `asr/` (PAML + GRASP wrappers) |
 | `data/` | tables parsed from the BPPRC pages (names, accessions, domains, structures) |
 | `docs/` | pipeline notes |

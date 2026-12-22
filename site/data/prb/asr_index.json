@@ -1,0 +1,25 @@
+{
+"pack": "prb",
+"sets": {
+"struct_A": {
+"key": "struct_A",
+"file": "asr_struct_A.json",
+"nodes": 8,
+"leaves": 9,
+"columns": 446,
+"bytes": 13765,
+"tree_model": "LG+G4",
+"indel": "PSP"
+},
+"seq_A": {
+"key": "seq_A",
+"file": "asr_seq_A.json",
+"nodes": 8,
+"leaves": 9,
+"columns": 432,
+"bytes": 13371,
+"tree_model": "LG+G4",
+"indel": "PSP"
+}
+}
+}

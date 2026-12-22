@@ -1,0 +1,25 @@
+{
+"pack": "mpp",
+"sets": {
+"struct_A": {
+"key": "struct_A",
+"file": "asr_struct_A.json",
+"nodes": 43,
+"leaves": 44,
+"columns": 419,
+"bytes": 62130,
+"tree_model": "LG+G4",
+"indel": "PSP"
+},
+"seq_A": {
+"key": "seq_A",
+"file": "asr_seq_A.json",
+"nodes": 43,
+"leaves": 44,
+"columns": 405,
+"bytes": 60271,
+"tree_model": "LG+G4",
+"indel": "PSP"
+}
+}
+}

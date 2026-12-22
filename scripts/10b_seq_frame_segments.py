@@ -80,7 +80,7 @@ for n in NAMES:
 with open(os.path.join(WORK, "aln", "seqseg.fa"), "w", newline="\n") as f:
     for i, s in frame.items(): f.write(">%s\n%s\n" % (i, s))
 # guide-tree order: order of the DII segment alignment (largest homologous domain), then rows without DII in id order
-ordr = list(aligned["DII"].keys()); ordr += [r["id"] for r in rows if r["id"] not in set(ordr)]
+ordr = list((aligned.get("DII") or max(aligned.values(), key=len)).keys()); ordr += [r["id"] for r in rows if r["id"] not in set(ordr)]
 jdump({"order": ordr}, os.path.join(WORK, "aln", "seqseg_order.json")); jdump({"modules": modules, "widths": widths}, os.path.join(WORK, "aln", "seqseg_modules.json"), indent=1)
 jdump({"cl": CL, "reps": {n: len(plan[n][0]) for n in NAMES}, "width": c - 1, "seconds": round(time.time() - t0)}, os.path.join(WORK, "aln", "seqseg_report.json"), indent=1)
 print("frame width", c - 1, "modules", modules, "seconds", round(time.time() - t0))
