@@ -8828,3 +8828,197 @@ document.addEventListener("change", function (e) { if (e.target && e.target.id =
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
 </script>
+<!-- atlas-welcome start -->
+<style>
+.aw-back { position: fixed; inset: 0; z-index: 10000; background: rgba(10,16,20,.55); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.aw-card, .aw-tip { background: var(--panel, #fbfbf9); color: var(--ink, #1b2126); border: 1px solid var(--line, #d2d7d1); border-radius: 10px; box-shadow: 0 12px 40px rgba(0,0,0,.35); font-size: 14px; line-height: 1.5; text-align: left; }
+.aw-card { width: min(620px, 100%); max-height: calc(100vh - 32px); overflow: auto; padding: 20px 24px; }
+.aw-card h2 { margin: 0 0 4px; font-size: 21px; } .aw-card h3 { margin: 14px 0 4px; font-size: 15px; }
+.aw-card p { margin: 8px 0; } .aw-card ul { margin: 0; padding-left: 18px; } .aw-card li { margin: 3px 0; }
+.aw-about, .aw-note, .aw-count { color: var(--muted, #5d6870); } .aw-note, .aw-count { font-size: 12px; }
+.aw-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.aw-btn { font: inherit; cursor: pointer; border: 1px solid var(--line, #d2d7d1); background: transparent; color: inherit; border-radius: 6px; padding: 6px 14px; }
+.aw-btn.aw-main { background: var(--accent, #0d6a72); border-color: var(--accent, #0d6a72); color: var(--accent-ink, #fff); }
+.aw-btn.aw-quiet { margin-left: auto; border-color: transparent; color: var(--muted, #5d6870); }
+.aw-btn:focus-visible { outline: 2px solid var(--accent, #0d6a72); outline-offset: 2px; }
+.aw-tour { position: fixed; inset: 0; z-index: 10000; pointer-events: none; }
+.aw-veil { position: fixed; inset: 0; pointer-events: auto; }
+.aw-hole { position: fixed; border-radius: 8px; border: 2px solid var(--accent, #0d6a72); box-shadow: 0 0 0 100vmax rgba(10,16,20,.55); }
+.aw-tip { position: fixed; pointer-events: auto; width: min(340px, calc(100vw - 16px)); padding: 12px 16px 14px; }
+.aw-tip h3 { margin: 2px 0 4px; font-size: 16px; } .aw-tip p { margin: 4px 0; }
+</style>
+<script>
+/* Welcome window and guided tour of the online Atlas pages. Shown at every load; reopened with the Help button.
+   Self-contained: finds the controls by id and leaves out every feature or step whose control is not on the page. */
+(function () {
+  "use strict";
+  var ABOUT = {
+    "NODE-MSA Atlas": "Stator motors (FIT and GIT), mechanosensitive and PIEZO channels, the IRM superfamily and FliC flagellins.",
+    "Prestin Atlas": "Prestin (SLC26A5), the motor protein of the outer hair cell, across mammals, with its SLC26 / SulP relatives.",
+    "Cry Atlas": "The Cry class of three-domain insecticidal proteins listed by the BPPRC database."
+  };
+  var $ = function (s) { return document.querySelector(s); };
+  function shown(el) {                                   // on the page and not switched off by the page's own styles
+    for (var e = el; e && e !== document.body; e = e.parentElement) { var c = getComputedStyle(e); if (c.display === "none" || c.visibility === "hidden") return false; }
+    return !!el;
+  }
+  function first(list) {
+    var a = list.split(",");
+    for (var i = 0; i < a.length; i++) { var e = $(a[i].trim()); if (e && shown(e) && e.getClientRects().length && e.getBoundingClientRect().height > 2) return e; }
+    return null;
+  }
+  function has(list) { return list.split(",").some(function (s) { var e = $(s.trim()); return e && shown(e); }); }
+  function name() {
+    var h = $("header h1"), n = "";
+    if (h) for (var i = 0; i < h.childNodes.length; i++) if (h.childNodes[i].nodeType === 3) n += h.childNodes[i].textContent;
+    return n.trim() || document.title || "Atlas";
+  }
+  function tabs() { return Array.prototype.filter.call(document.querySelectorAll("#sysTabs [role=tab]"), shown).map(function (b) { return b.textContent.trim(); }); }
+
+  var FEATURES = [
+    ["#msaPanel", "Alignment", "every entry of a family, aligned by structure or by sequence"],
+    ["#lower", "3D structures", "experimental and predicted models with their residue contacts and NODE residues"],
+    ["#modPanel", "Modules", "how the parts of each protein connect, and which connection patterns recur across the family"],
+    ["#mainSeg, #treeWinBtn", "Trees", "phylogenies, side-by-side tanglegrams and a tree beside the alignment"],
+    ["#anSelBtn", "Ancestors", "reconstructed ancestral sequences at the branch points of the trees"],
+    ["#gcSelBtn", "Genome maps", "the genes next to each entry, compared between organisms"],
+    ["#stBtn", "Species tree", "where the source organisms sit in the tree of life"],
+    ["#prBtn", "Family and dimer states", "the human SLC26 family, contact changes between dimer states and module networks"],
+    ["#fpToggle", "Force pathway", "how movement is passed on through the complex"],
+    ["#q, #selGroup", "Find and select", "filter by name or class, tick entries, open them as a subset"],
+    ["#dlFa", "Download", "the alignment on show as FASTA, and lists of the selected entries"]
+  ];
+  var STEPS = [
+    ["#sysTabs", "Atlas tabs", "Each tab is a protein family or subsystem. Everything below follows the open tab.", function () { return tabs().length > 1; }],
+    ["#q", "Find entries", "Type a species, name or accession to narrow the rows. The class switches near it narrow them further."],
+    ["#selGroup", "Select entries", "Tick entries, then open them as a subset or export the list. The count of ticked entries is shown here."],
+    ["#mainSeg", "Alignment or trees", "Switch the main window between the alignment and the trees."],
+    ["#msaWrap, #msaPanel", "The alignment", "One row per entry, one column per position. Click a name to open that entry; click a residue to follow it in the structure windows."],
+    ["#frameSeg", "Alignment frame", "Choose whether the columns follow the structural alignment or the sequence alignment."],
+    ["#colorSel", "Colours and layers", "Colour the residues by model confidence, module, occupancy or residue type. The buttons beside it add contacts and other marks."],
+    ["#dlFa", "Download", "Save the alignment on show as a FASTA file. The arrow beside it has more choices."],
+    ["#cardA, #lower", "Structure windows", "Drag to rotate, use the wheel to zoom. Residue contacts and NODE residues can be drawn on the model."],
+    ["#modPanel", "Modules", "The protein split into its modules. An arc means the two modules touch: thick solid lines come from this entry's own structure or model, dashed lines are inferred."],
+    ["#mpArch", "Architectures across the family", "The different connection patterns found across all entries, with statistics and a model diagram of each."],
+    ["#treeWinBtn", "Tree beside the alignment", "Draws the tree next to the rows, so that related entries sit together."],
+    ["#anSelBtn", "Ancestors", "Reconstructed ancestral sequences for the branch points of the trees."],
+    ["#gcSelBtn", "Genome map", "Draws the neighbouring genes of the ticked entries, stacked for comparison."],
+    ["#stBtn", "Species tree", "Opens the species tree of the source organisms."],
+    ["#prBtn", "Family and dimer states", "The human SLC26 family, the contact changes between prestin dimer states and the module networks."],
+    ["#fpToggle", "Force pathway", "Opens a window that follows how movement passes through the complex."],
+    ["#expChip", "Experimental only", "Show only the entries that have an experimental structure."],
+    ["#awHelp", "Help", "Press Help at any time to see this welcome window or the tour again."]
+  ];
+
+  var root = null, step = 0, steps = [], back = null;
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function close() {
+    if (!root) return;
+    root.remove(); root = null;
+    window.removeEventListener("resize", place); window.removeEventListener("scroll", place, true);
+    if (back && back.focus) back.focus();
+  }
+  function open(node) {
+    close(); back = document.activeElement; root = node; document.body.appendChild(node);
+    var b = node.querySelector("[data-aw-main]"); if (b) b.focus();
+  }
+  function welcome() {
+    var n = name(), t = tabs();
+    var box = el("div", "aw-back"), card = el("div", "aw-card");
+    card.setAttribute("role", "dialog"); card.setAttribute("aria-modal", "true"); card.setAttribute("aria-labelledby", "awTitle");
+    card.innerHTML = '<h2 id="awTitle">Welcome to the ' + esc(n) + "</h2>"
+      + (ABOUT[n] ? '<p class="aw-about">' + esc(ABOUT[n]) + "</p>" : "")
+      + "<p>An Atlas maps a whole protein family in one page: sequences, 3D structures, the contacts inside them and their evolution. "
+      + "The windows are linked, so an entry or residue you pick in one is shown in the others.</p>"
+      + (t.length > 1 ? '<p class="aw-tabs"><b>Tabs:</b> ' + t.map(esc).join(" · ") + "</p>" : "")
+      + "<h3>What you can do here</h3><ul></ul>"
+      + '<div class="aw-row"><button type="button" class="aw-btn aw-main" data-aw-main data-aw="tour">Take the guided tour</button>'
+      + '<button type="button" class="aw-btn" data-aw="close">Explore on my own</button></div>'
+      + '<p class="aw-note">The data load while this window is open. Press Help at the top to come back here.</p>';
+    box.appendChild(card);
+    box.addEventListener("click", function (e) {
+      var a = e.target.closest("[data-aw]");
+      if (a) { if (a.dataset.aw === "tour") tour(); else close(); } else if (e.target === box) close();
+    });
+    open(box); list(card.querySelector("ul"));
+  }
+  function list(ul) {                        // the page hides some controls only once its data have arrived: keep the list in step
+    var was = "", left = 40;
+    (function fill() {
+      if (!ul.isConnected) return;
+      var now = FEATURES.filter(function (f) { return has(f[0]); }).map(function (f) { return "<li><b>" + esc(f[1]) + "</b>: " + esc(f[2]) + "</li>"; }).join("");
+      if (now !== was) ul.innerHTML = was = now;
+      if (--left > 0) setTimeout(fill, 500);
+    })();
+  }
+  function tour() {
+    steps = STEPS.filter(function (s) { return (!s[3] || s[3]()) && first(s[0]); });
+    if (!steps.length) { close(); return; }
+    var wrap = el("div", "aw-tour");
+    wrap.innerHTML = '<div class="aw-veil"></div><div class="aw-hole"></div><div class="aw-tip" role="dialog" aria-modal="true" aria-labelledby="awStep"></div>';
+    wrap.addEventListener("click", function (e) {
+      var a = e.target.closest("[data-aw]"); if (!a) return;
+      if (a.dataset.aw === "next") go(step + 1); else if (a.dataset.aw === "prev") go(step - 1); else close();
+    });
+    open(wrap);
+    window.addEventListener("resize", place); window.addEventListener("scroll", place, true);
+    go(0);
+  }
+  function go(i) {
+    if (!root) return;
+    if (i >= steps.length) { close(); window.scrollTo(0, 0); return; }
+    step = Math.max(0, i);
+    var s = steps[step], tip = root.querySelector(".aw-tip"), target = first(s[0]);
+    tip.innerHTML = '<div class="aw-count">' + (step + 1) + " of " + steps.length + '</div><h3 id="awStep">' + esc(s[1]) + "</h3><p>" + esc(s[2]) + "</p>"
+      + '<div class="aw-row"><button type="button" class="aw-btn aw-main" data-aw-main data-aw="next">' + (step === steps.length - 1 ? "Finish" : "Next") + "</button>"
+      + (step ? '<button type="button" class="aw-btn" data-aw="prev">Back</button>' : "")
+      + '<button type="button" class="aw-btn aw-quiet" data-aw="end">End tour</button></div>';
+    if (target) target.scrollIntoView({ block: target.getBoundingClientRect().height > window.innerHeight * 0.6 ? "start" : "center", inline: "nearest" });
+    place();
+    tip.querySelector("[data-aw-main]").focus({ preventScroll: true });
+  }
+  function place() {
+    if (!root || !root.classList.contains("aw-tour")) return;
+    var target = first(steps[step][0]), hole = root.querySelector(".aw-hole"), tip = root.querySelector(".aw-tip");
+    var W = document.documentElement.clientWidth, H = window.innerHeight, pad = 6;
+    if (!target) { hole.style.cssText = "left:50%;top:50%;width:0;height:0"; tip.style.left = Math.max(8, (W - tip.offsetWidth) / 2) + "px"; tip.style.top = "20%"; return; }
+    var r = target.getBoundingClientRect();
+    var x = Math.max(2, r.left - pad), y = Math.max(2, r.top - pad), w = Math.min(W - x - 2, r.width + 2 * pad), h = Math.max(0, Math.min(H - y - 2, r.bottom + pad - y));
+    hole.style.cssText = "left:" + x + "px;top:" + y + "px;width:" + w + "px;height:" + h + "px";
+    var tw = tip.offsetWidth, th = tip.offsetHeight, left = Math.max(8, Math.min(W - tw - 8, x + w / 2 - tw / 2)), top;
+    if (y + h + 10 + th <= H) top = y + h + 10;                      // under the control
+    else if (y - 10 - th >= 0) top = y - 10 - th;                    // over it
+    else {                                                           // a large window: beside it if there is room, else inside its lower edge
+      top = Math.max(8, H - th - 12);
+      if (x + w + 10 + tw <= W) left = x + w + 10; else if (x - 10 - tw >= 0) left = x - 10 - tw;
+    }
+    tip.style.left = left + "px"; tip.style.top = top + "px";
+  }
+  document.addEventListener("keydown", function (e) {
+    if (!root) return;
+    var inTour = root.classList.contains("aw-tour");
+    if (e.key === "Escape") close();
+    else if (inTour && e.key === "ArrowRight") go(step + 1);
+    else if (inTour && e.key === "ArrowLeft") go(step - 1);
+    else if (e.key === "Tab") {                                      // keep the focus inside the window
+      var f = root.querySelectorAll("button"), k = Array.prototype.indexOf.call(f, document.activeElement);
+      f[(k + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+    } else if (e.key === "Enter" || e.key === " ") { e.stopImmediatePropagation(); return; }
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+  }, true);
+  function start() {
+    var header = $("header");
+    if (header && !$("#awHelp")) {
+      var b = el("button", "chip", "Help"); b.id = "awHelp"; b.type = "button"; b.title = "Welcome window and guided tour of this Atlas";
+      b.addEventListener("click", welcome);
+      header.insertBefore(b, $("#stamp"));
+    }
+    welcome();
+  }
+  if (document.readyState === "complete") setTimeout(start, 200);
+  else window.addEventListener("load", function () { setTimeout(start, 200); });
+})();
+</script>
+<!-- atlas-welcome end -->
