@@ -8844,6 +8844,7 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
 .aw-tour { position: fixed; inset: 0; z-index: 10000; pointer-events: none; }
 .aw-veil { position: fixed; inset: 0; pointer-events: auto; }
 .aw-hole { position: fixed; border-radius: 8px; border: 2px solid var(--accent, #0d6a72); box-shadow: 0 0 0 100vmax rgba(10,16,20,.55); }
+a.aw-home { text-decoration: none; display: inline-flex; align-items: center; color: inherit; }
 .aw-tip { position: fixed; pointer-events: auto; width: min(340px, calc(100vw - 16px)); padding: 12px 16px 14px; }
 .aw-tip h3 { margin: 2px 0 4px; font-size: 16px; } .aw-tip p { margin: 4px 0; }
 </style>
@@ -8855,7 +8856,10 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
   var ABOUT = {
     "NODE-MSA Atlas": "Stator motors (FIT and GIT), mechanosensitive and PIEZO channels, the IRM superfamily and FliC flagellins.",
     "Prestin Atlas": "Prestin (SLC26A5), the motor protein of the outer hair cell, across mammals, with its SLC26 / SulP relatives.",
-    "Cry Atlas": "The Cry class of three-domain insecticidal proteins listed by the BPPRC database."
+    "Cry Atlas": "The Cry class of three-domain insecticidal proteins listed by the BPPRC database.",
+    "Piezo Atlas": "PIEZO1 and PIEZO2, the large trimeric channels that sense membrane tension in animal cells, and their homologs.",
+    "MS Channel Atlas": "The bacterial mechanosensitive channels MscL and MscS, with related channels from a few other organisms.",
+    "IRM Superfamily Atlas": "The ion-driven rotary motors and their relatives."
   };
   var $ = function (s) { return document.querySelector(s); };
   function shown(el) {                                   // on the page and not switched off by the page's own styles
@@ -8907,6 +8911,7 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
     ["#prBtn", "Family and dimer states", "The human SLC26 family, the contact changes between prestin dimer states and the module networks."],
     ["#fpToggle", "Force pathway", "Opens a window that follows how movement passes through the complex."],
     ["#expChip", "Experimental only", "Show only the entries that have an experimental structure."],
+    ["#awHome", "All atlases", "Back to the page that lists every atlas, with the platform tour and tutorial."],
     ["#awHelp", "Help", "Press Help at any time to see this welcome window or the tour again."]
   ];
 
@@ -8939,7 +8944,7 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
     box.appendChild(card);
     box.addEventListener("click", function (e) {
       var a = e.target.closest("[data-aw]");
-      if (a) { if (a.dataset.aw === "tour") tour(); else close(); } else if (e.target === box) close();
+      if (a) { if (a.dataset.aw === "tour") tourWhenReady(); else close(); } else if (e.target === box) close();
     });
     open(box); list(card.querySelector("ul"));
   }
@@ -8950,6 +8955,19 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
       var now = FEATURES.filter(function (f) { return has(f[0]); }).map(function (f) { return "<li><b>" + esc(f[1]) + "</b>: " + esc(f[2]) + "</li>"; }).join("");
       if (now !== was) ul.innerHTML = was = now;
       if (--left > 0) setTimeout(fill, 500);
+    })();
+  }
+  function tourWhenReady() {                 // the steps are chosen from the controls on the page, so wait until the data have arrived
+    var left = 80, box = null;
+    (function wait() {
+      var l = $("#loading");
+      if (box && root !== box) return;                              // closed while waiting
+      if ((!l || l.hidden) && first("#msaWrap, #msaPanel, #mainSeg")) { setTimeout(tour, 250); return; }
+      if (!box) {
+        box = el("div", "aw-back"); box.innerHTML = '<div class="aw-card" role="dialog" aria-modal="true"><p>Loading the data for the tour\u2026</p><div class="aw-row"><button type="button" class="aw-btn" data-aw-main>Cancel</button></div></div>';
+        box.querySelector("button").addEventListener("click", close); open(box);
+      }
+      if (--left > 0) setTimeout(wait, 500); else close();
     })();
   }
   function tour() {
@@ -9014,8 +9032,11 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
       var b = el("button", "chip", "Help"); b.id = "awHelp"; b.type = "button"; b.title = "Welcome window and guided tour of this Atlas";
       b.addEventListener("click", welcome);
       header.insertBefore(b, $("#stamp"));
+      var h = el("a", "chip aw-home", "All atlases"); h.id = "awHome"; h.href = "../../atlas/"; h.title = "Every atlas, the platform tour and the tutorial";
+      header.insertBefore(h, b);
     }
-    welcome();
+    var q = new URLSearchParams(location.search);                   // ?tour=1 starts the tour at once, ?aw=off opens the page without the window
+    if (q.get("tour") === "1") tourWhenReady(); else if (q.get("aw") !== "off") welcome();
   }
   if (document.readyState === "complete") setTimeout(start, 200);
   else window.addEventListener("load", function () { setTimeout(start, 200); });
