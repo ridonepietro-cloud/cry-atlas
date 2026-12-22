@@ -201,6 +201,38 @@ svg.tree .lf.on .tip, svg.tree .lf.cur .tip { stroke: var(--cv-ink); stroke-widt
 .mp-diagram .sm { font-size: 10px; fill: var(--muted); }
 .mp-arc { fill: none; cursor: pointer; opacity: .85; }
 .mp-arc:hover { opacity: 1; stroke-width: 6px; }
+#expChip { margin-left: 12px; font-weight: 600; }
+.mx-top { display: flex; flex-wrap: wrap; gap: 8px 4px; align-items: flex-start; }
+.mx-top > .mp-diagram { flex: 3 1 660px; min-width: 0; overflow-x: auto; }
+.mx-arch { flex: 2 1 380px; min-width: 0; max-height: 640px; overflow: auto; margin: 0 12px; padding: 6px 10px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 12px; --mx-plus: #2e8b57; }
+.mx-arch h3 { margin: 2px 0 6px; font-size: 13px; } .mx-arch h4 { margin: 10px 0 4px; font-size: 12px; }
+.mx-ahc { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; } .mx-ahc .chip { padding: 1px 8px; font-size: 12px; }
+.mx-statrow { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
+.mx-stat { flex: 1 1 66px; border: 1px solid var(--line); border-radius: 6px; padding: 3px 7px; } .mx-stat b { display: block; font-size: 17px; font-variant-numeric: tabular-nums; } .mx-stat span { color: var(--muted); font-size: 10.5px; line-height: 1.2; display: block; }
+.mx-me { margin: 6px 0 0; }
+.mx-arcs { display: block; max-width: 560px; }
+.mx-small { font-size: 11px; margin: 2px 0 4px; }
+.mx-core { margin: 0; } .mx-core dt { font-weight: 600; margin-top: 3px; } .mx-core dd { margin: 0 0 0 10px; }
+.mx-types { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px; margin-bottom: 6px; }
+.mx-type { border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px 6px; min-width: 0; } .mx-type.cur { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.mx-th { display: flex; justify-content: space-between; gap: 6px; } .mx-th span { color: var(--muted); }
+.mx-bar { display: flex; height: 6px; border-radius: 3px; overflow: hidden; margin: 3px 0; } .mx-bar i { display: block; }
+.mx-diff { font-size: 11px; color: var(--muted); } .mx-p { color: var(--mx-plus); }
+.mx-ex { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; margin-top: 3px; }
+.mx-row-b { font: 11px var(--f-mono); padding: 0 6px; border: 1px solid var(--line); border-radius: 5px; background: var(--panel); color: var(--ink); cursor: pointer; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mx-row-b:hover { border-color: var(--accent); }
+.mx-scroll { overflow-x: auto; max-width: 100%; }
+.mx-tab { border-collapse: collapse; font-size: 12px; } .mx-tab th, .mx-tab td { text-align: left; vertical-align: top; padding: 3px 8px 3px 0; border-bottom: 1px solid var(--line); } .mx-tab th { color: var(--muted); font-weight: 500; } .mx-tab td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.mx-dot { display: inline-block; width: 8px; height: 8px; border-radius: 4px; margin-right: 5px; }
+.mp-diagram .mx-arc:hover { stroke-width: 7px; }
+.mx-lab { cursor: pointer; }
+.mt-conn .mx-row { display: flex; flex-wrap: wrap; gap: 3px 5px; align-items: center; width: 100%; }
+.mx-kind { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; min-width: 72px; }
+.chip.mx-hid { opacity: .55; }
+.chip.mx-inf, .mt-nodes .rc.mx-inf { border-style: dashed; } .mt-nodes .rc.mx-inf { color: var(--muted); }
+.mp-inf { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 16px; padding: 0 12px 4px; font-size: 12px; color: var(--muted); } .mp-inf:empty { display: none; }
+.mp-inf .mp-key { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); } .mp-inf .mp-note { flex: 1 1 100%; line-height: 1.45; } .mp-inf .mp-note b { color: var(--ink); font-weight: 500; }
+.mp-inf .mp-warn { color: #b26a00; flex: 1 1 auto; } :root[data-theme="dark"] .mp-inf .mp-warn { color: #e0b84a; }
 .mp-grp { padding: 4px 12px 8px; }
 .mp-grp h3 { margin: 6px 0 5px; font-size: 12px; color: var(--ink); font-weight: 600; }
 .mp-grp h3 span { color: var(--muted); font-weight: 400; margin-left: 8px; }
@@ -675,7 +707,7 @@ html[data-sys="cry"] #fpToggle, html[data-sys="cry"] #fpPanel, html[data-sys="cr
         <span class="mp-tools"><button class="chip" data-mp="ghost" aria-pressed="true" title="Draw the modules that the NODE residues connect to as semi-transparent folds">Connected modules</button><button class="chip" data-mp="lines" aria-pressed="true" title="Dashed line between each NODE residue and its partner, coloured by interaction network">Contact lines</button><button class="chip" data-mp="labels" aria-pressed="true" title="Residue labels on the NODE residues">Labels</button><button class="btn" id="mpFold" aria-expanded="true" aria-controls="mpBody">Hide</button></span></div>
       <div id="mpBody">
         <div class="mp-nets" id="mpNets"></div>
-        <div class="mp-diagram" id="mpDiagram"></div>
+        <div class="mx-top"><div class="mp-diagram" id="mpDiagram"></div><aside class="mx-arch" id="mpArch" aria-label="Architectures across this tab"></aside></div>
         <div class="mp-grp" id="mpA"><h3></h3><div class="mp-row"></div></div>
         <div class="mp-grp" id="mpB"><h3></h3><div class="mp-row"></div></div>
       </div>
@@ -1109,6 +1141,7 @@ function updatePlugBox() {                                     // the call box o
 function curWs() { return S.ws[S.wsi]; }
 function passFilter(r) {
   if (!S.cls[r.class]) return false;
+  if (S.expOnly && r.source !== "experimental") return false;
   if (ftHidden(r)) return false;
   if (S.plug && !S.plugf[plugKeyOf(r)]) return false;
   if (S.q) { var q = S.q.toLowerCase(); if ((r.label + " " + r.species + " " + r.acc + " " + (r.gene || "") + " " + (r.pdb || "")).toLowerCase().indexOf(q) < 0) return false; }
@@ -5270,6 +5303,7 @@ function renderModules() {
   if (!r) { $("mpSub").textContent = "Pick an entry name to split it into its modules."; return; }
   if (MP.ready !== r.id) { $("mpSub").innerHTML = "<b>" + esc(r.label) + "</b> · loading the structure…"; return; }
   if (!MP.prefs.open) { $("mpSub").innerHTML = "<b>" + esc(r.label) + "</b> · " + r.class.toLowerCase(); return; }
+  mxModules(r, P); return;
   var all = nodeLinks(r), act = all.filter(function (l) { return !MP.prefs.off[l.net]; }), Gall = moduleGraph(all), G = moduleGraph(act), info = modInfo(r);
   var nNode = { A: r.res.A.node.length, B: r.res.B.node.length }, nEdge = Object.keys(G.edges).length;
   $("mpSub").innerHTML = "<b>" + esc(r.label) + "</b> · " + r.class.toLowerCase() + " · NODE residues " + subName("A") + " " + nNode.A + (S.meta.homo ? "" : ", " + subName("B") + " " + nNode.B) + " · " + nEdge + " module connection" + (nEdge === 1 ? "" : "s") + " through " + Object.keys(G.nets).length + " network" + (Object.keys(G.nets).length === 1 ? "" : "s");
@@ -7168,7 +7202,7 @@ function start() {
     S.meta.default = S.meta.default || null;
     S.tv = defaultTV(); var sv = store("tv"); if (sv) Object.keys(sv).forEach(function (k) { if (k in S.tv) S.tv[k] = sv[k]; });
     if (S.meta.homo) { ["left", "right"].forEach(function (k) { S.tv[k] = S.tv[k].replace(/_(AB|B)$/, "_A"); }); S.tv.mode = "single"; }
-    sysUi();
+    sysUi(); mxInit();
     var tp = fetchJSON(S.base + "trees.json", 1).then(function (d) { S.trees = d; }, function () { S.trees = null; });
     return Promise.all([document.fonts && document.fonts.ready ? document.fonts.ready : null, tp, loadPlug(), loadCpairs()]);
   }).then(function () {
@@ -8379,6 +8413,417 @@ function xmEnsure(id, inline) {
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && XM.open) xmSet(XM.open, false); }, true);
   document.addEventListener("click", function (e) { if (XM.open && e.target === document.body) xmSet(XM.open, false); });
 })();
+/* ---------------------------------------------------------------- Modules window with INTERCHAIN and INTRACHAIN links, the architectures of the whole tab, and the
+   Experimental switch (2026-12-22; one block for every pack).  A link = residue pairs between two modules that pass the Partners filters.  Thick solid = found by RING
+   in this entry's own structure or model; dashed = inferred from related entries (a pack-specific file may supply its own references through the two hooks below).  Interchain
+   above the modules, intrachain below. */
+MP.prefs.mxInter = true; MP.prefs.mxIntra = true; MP.prefs.mxInf = true; MP.prefs.mxKind = "intra"; MP.prefs.mxMin = 2; MP.prefs.mxAll = false;
+NETCOL.mxInter = "#1f6fb2"; NETCOL.mxIntra = "#c2571a";
+var MX = { order: [], sub: {}, ready: false, any: false, ref: {}, arch: {}, job: 0, merge: {}, aorder: [] };
+var mxClassEdges = null, mxClassNote = null;                   // set by a pack-specific file (IRM): inferred inter-chain links of an entry's architectural class, and the note on them
+
+function mxCol(m) { return T.mod[m] || "#9aa4ab"; }
+
+function mxSubs() { return S.meta.homo ? ["A"] : ["A", "B"]; }
+function mxName(m) { return String(MODNAME[m] || ("module " + m)).replace(/_MODULE$/, ""); }
+function mxShort(m) { return mxName(m).replace(/ \(.*\)/, "").replace(/^CPL_/, "").replace(/^[AB]_(?=.)/, "").replace("-terminus", "-term"); }
+function mxTiny(m) { var s = mxShort(m), g = /^seg(\d+)$/.exec(s); return g ? g[1] : /-term$/.test(s) ? s.charAt(0) : s.indexOf("+") > 0 ? s.split("+").map(function (x) { return x.charAt(0); }).join("+") : s.split(/[ \/_]/)[0].slice(0, 4); }
+function mxKeyF() { return (S.mcmc ? 1 : 0) + "|" + S.meta.types.map(function (t) { return S.types[t] ? 1 : 0; }).join(""); }
+function mxOk(c, k) { return typeOk(c.typ[k]) && (S.mcmc || S.meta.subs[c.sub[k]] !== "MC_MC"); }
+function mxNamedNets() { return (S.meta.networks || []).some(function (n) { return String(n).indexOf("+") < 0; }); }     // FIT: N_REG, RING ...; other packs name a network by its two modules
+
+function mxInit() {
+  var subs = mxSubs(), has = { A: {}, B: {} };
+  S.rows.forEach(function (r) { subs.forEach(function (s) { var a = r.res[s].mod; for (var i = 0; i < a.length; i++) if (a[i]) has[s][a[i]] = true; }); });
+  var start = {}, mm = S.meta.modules || {};
+  Object.keys(mm).forEach(function (c) { (mm[c] || []).forEach(function (x) { if (x.cols && (start[x.id] == null || x.cols[0] < start[x.id])) start[x.id] = x.cols[0]; }); });
+  if (subs.some(function (s) { return Object.keys(has[s]).some(function (m) { return MOD_ORDER[s].indexOf(+m) < 0; }); }))      // modules that do not fit the FIT numbering (GldL/GldM: B_TMb = 4): the pack's own, by column
+    subs.forEach(function (s) { MOD_ORDER[s] = Object.keys(has[s]).map(Number).sort(function (a, b) { return (start[a] || 0) - (start[b] || 0) || a - b; }); });
+  MX.order = []; MX.sub = {};
+  subs.forEach(function (s) { MOD_ORDER[s].forEach(function (m) { if (has[s][m]) { MX.order.push(m); MX.sub[m] = s; } }); });
+  var spans = []; Object.keys(mm).forEach(function (c) { (mm[c] || []).forEach(function (x) { if (x.cols) spans.push(x); }); });
+  spans.forEach(function (y) { spans.forEach(function (x) {       // one class scheme holds as one module what another holds as two (FIT: REG+CHNK): the architectures are counted on the merged one
+    if (x.id !== y.id && MX.sub[x.id] && x.cols[0] <= y.cols[0] && y.cols[1] <= x.cols[1] && x.cols[1] - x.cols[0] > y.cols[1] - y.cols[0]) MX.merge[y.id] = x.id;
+  }); });
+  MX.aorder = MX.order.filter(function (m) { return !MX.merge[m]; });
+  MX.any = S.rows.some(hasInter); MX.ready = true;
+  var first = document.querySelector("[data-cls]"), g = first && first.parentNode;
+  var n = S.rows.filter(function (r) { return r.source === "experimental"; }).length;
+  if (g && n && !$("expChip")) {                                   // no chip on a tab without experimental entries
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.id = "expChip"; b.setAttribute("aria-pressed", "false"); b.textContent = "Experimental (exp) · " + n;
+    b.title = "Show only the entries labelled exp in the name column: those with their own experimental structure"; g.appendChild(b);
+    b.addEventListener("click", function () { S.expOnly = !S.expOnly; b.setAttribute("aria-pressed", String(!!S.expOnly)); rebuild(); });
+  }
+}
+
+/* --- one entry: residue pairs per module pair, between chains and within a chain --- */
+function mxSum(r) {                                            // E {"0|1:a-b": residue pairs that pass the chips}, A the same over ALL of the entry's own RING contacts, hid the types of those the chips hide
+  var key = mxKeyF(); if (r._mxs && r._mxs.key === key) return r._mxs;
+  var c = r.con, E = {}, A = {}, hid = {}, within = {}, res = {}, seen = new Set(), every = new Set(), modA = r.res.A.mod, modB = S.meta.homo ? null : r.res.B.mod;
+  for (var k = 0; k < c.n; k++) {
+    var kd = c.kind[k]; if (kd > 5) continue;
+    var ks = KIND_SUBS[kd], si = ks[0], sj = ks[1]; if (!modB && (si || sj)) continue;
+    var i = c.i[k], j = c.j[k], a = (si ? modB : modA)[i], b = (sj ? modB : modA)[j];
+    if (a) res[a] = true; if (b) res[b] = true;
+    if (!a || !b) continue;
+    var bet = kd >= 2, x = si * 65536 + i, y = sj * 65536 + j, pk = (bet ? "1" : "0") + (x < y ? x + "_" + y : y + "_" + x), inside = !bet && a === b;
+    var ek = (bet ? "1:" : "0:") + Math.min(a, b) + "-" + Math.max(a, b);
+    if (!inside && !every.has(pk)) { every.add(pk); A[ek] = (A[ek] || 0) + 1; }
+    if (!mxOk(c, k)) { if (!inside) (hid[ek] = hid[ek] || {})[!S.mcmc && S.meta.subs[c.sub[k]] === "MC_MC" ? "backbone-backbone" : String(S.meta.types[c.typ[k]]).toLowerCase()] = 1; continue; }
+    if (seen.has(pk)) continue; seen.add(pk);
+    if (inside) within[a] = (within[a] || 0) + 1; else E[ek] = (E[ek] || 0) + 1;
+  }
+  return (r._mxs = { key: key, E: E, A: A, hid: hid, within: within, res: res });
+}
+function mxRef(bet) {                                          // the entries an inferred link is taken from: with a measured complex (between chains) / with any model (within a chain)
+  var key = mxKeyF() + "|" + (bet ? 1 : 0); if (MX.ref[key]) return MX.ref[key];
+  var o = { all: [], cls: {} };
+  S.rows.forEach(function (r) { if (!r.con.n || (bet && !hasInter(r))) return; var s = mxSum(r); o.all.push(s); (o.cls[r.class] = o.cls[r.class] || []).push(s); });
+  return (MX.ref[key] = o);
+}
+function mxExpect(r, a, b, bet) {                              // is the link a-b (a <= b) expected for an entry of this class?  >= 30 % and >= 2 of the models that resolve both modules
+  var R = mxRef(bet), groups = [[R.cls[r.class] || [], "class " + r.class], [R.all, "this tab"]], ek = (bet ? "1:" : "0:") + a + "-" + b;
+  for (var g = 0; g < 2; g++) {
+    var able = groups[g][0].filter(function (s) { return s.res[a] && s.res[b]; }); if (able.length < 2) continue;
+    var ns = []; able.forEach(function (s) { if (s.E[ek]) ns.push(s.E[ek]); });
+    if (ns.length < 2 || ns.length < 0.3 * able.length) return null;
+    ns.sort(function (p, q) { return p - q; });
+    return { n: ns[Math.floor((ns.length - 1) / 2)], how: "inferred: seen in " + ns.length + " of " + able.length + (bet ? " measured complexes" : " models") + " of " + groups[g][1] + " that resolve both modules" };
+  }
+  return null;
+}
+function mxPresent(r) { var info = modInfo(r); return MX.order.filter(function (m) { return info[MX.sub[m]][m]; }); }
+function mxModel(r) { return r.source === "experimental" ? "experimental structure" : r.source === "none" ? "no structure model" : r.source === "AF3 heptamer" ? "AlphaFold3 complex" : r.source === "AF2 monomers" ? "AlphaFold2 monomer model" + (S.meta.homo ? "" : "s") : String(r.source); }
+function mxEdges(r) {                                          // every link of the entry, measured and inferred (the display switches are applied by the caller)
+  var s = mxSum(r), present = mxPresent(r), out = [], complex = hasInter(r), how = "RING contacts of this entry's " + mxModel(r);
+  Object.keys(s.A).forEach(function (k) {                    // solid = RING found it in this entry's own model, whatever the type chips show; all hidden by them = drawn faint
+    var p = k.split(":"), q = p[1].split("-"), off = !s.E[k];
+    out.push({ a: +q[0], b: +q[1], between: p[0] === "1", n: off ? s.A[k] : s.E[k], inf: false, hid: off, how: off ? how + "; all of types switched off in Partners (" + Object.keys(s.hid[k] || {}).join(", ") + ")" : how });
+  });
+  var ce = mxClassEdges ? mxClassEdges(r) : null;            // a pack with a class reference uses it for the inter-chain links its own model does not show
+  if (ce) ce.forEach(function (e) { if (!s.A["1:" + e.a + "-" + e.b]) out.push(e); });
+  for (var x = 0; x < present.length; x++) for (var y = x; y < present.length; y++) {
+    var a = Math.min(present[x], present[y]), b = Math.max(present[x], present[y]), resolved = s.res[a] && s.res[b];
+    [false, true].forEach(function (bet) {
+      if (!bet && (a === b || MX.sub[a] !== MX.sub[b])) return;          // inside one chain: two modules of one subunit
+      if (bet && (ce || !MX.any)) return;
+      if (s.A[(bet ? "1:" : "0:") + a + "-" + b]) return;      // the entry's own contacts decide: never an inferred line beside them
+      if (resolved && (bet ? complex : r.con.n)) return;                  // measured in this entry's own model: absent means absent
+      var e = mxExpect(r, a, b, bet); if (e) out.push({ a: a, b: b, between: bet, n: e.n, inf: true, how: e.how });
+    });
+  }
+  return out;
+}
+function mxShown(edges) { return edges.filter(function (e) { return (e.between ? MP.prefs.mxInter && S.scopes.inter : MP.prefs.mxIntra && S.scopes.intra) && (MP.prefs.mxInf || !e.inf); }); }
+
+/* --- the diagram --- */
+function mxDiagram(r, edges, present, W, netG, netAll) {
+  var wide = function (f) { return present.reduce(function (t, m) { return t + Math.max(46, Math.round(6.6 * f(m).length + 20)) + 18; }, 60); }, nameOf = wide(mxName) > W ? mxShort : mxName;
+  var pw = {}; present.forEach(function (m) { pw[m] = Math.max(58, Math.round(6.6 * nameOf(m).length + 20)); });
+  var n = present.length, seam = 0; for (var i = 1; i < n; i++) if (MX.sub[present[i]] !== MX.sub[present[i - 1]]) seam = 34;
+  var tw = present.reduce(function (t, m) { return t + pw[m]; }, 0), gap = n > 1 ? Math.max(18, Math.min(70, (W - 24 - tw - seam) / (n - 1))) : 0, X = {}, at = {};
+  W = Math.max(W, Math.ceil(tw + seam + gap * (n - 1) + 24));
+  var x = (W - (tw + seam + gap * (n - 1))) / 2, first = {};
+  present.forEach(function (m, i) { if (i && MX.sub[m] !== MX.sub[present[i - 1]]) x += seam; X[m] = x + pw[m] / 2; if (first[MX.sub[m]] == null) first[MX.sub[m]] = x; x += pw[m] + gap; at[m] = i; });
+  var list = edges.filter(function (e) { return at[e.a] != null && at[e.b] != null; }), netPair = {};
+  if (netAll) Object.keys(netAll.edges).forEach(function (k) { netPair[k] = true; });
+  var draw = [];
+  list.forEach(function (e) { if (e.between && !e.inf && netPair[e.a + "-" + e.b]) return; draw.push({ a: e.a, b: e.b, between: e.between, n: e.n, inf: e.inf, hid: e.hid, col: e.between ? netUi("mxInter") : netUi("mxIntra"), off: 0, what: e.between ? "interchain" : "intrachain", how: e.how, unit: e.unit }); });
+  if (netG && MP.prefs.mxInter && S.scopes.inter) Object.keys(netG.edges).forEach(function (k) {       // FIT: the named NODE networks keep their colours
+    var e = netG.edges[k]; if (at[e.a] == null || at[e.b] == null) return;
+    Object.keys(e.nets).sort().forEach(function (nt, j) { draw.push({ a: e.a, b: e.b, between: true, n: e.nets[nt], inf: false, col: netUi(nt), off: 7 * j, what: "interchain · network " + nt, how: "contacts of NODE residues in this entry's " + mxModel(r), unit: "residue pair" }); });
+  });
+  var hOf = function (e) { return (e.a === e.b ? 22 : 16 + 14 * Math.abs(at[e.a] - at[e.b])) + e.off; }, up = 26, down = 26;
+  draw.forEach(function (e) { if (e.between) up = Math.max(up, hOf(e)); else down = Math.max(down, hOf(e)); });
+  var two = present.some(function (m) { return MX.sub[m] === "B"; }), ninf = 0;
+  var y0 = up + 40, yb = y0 + (two ? 56 : 44), H = yb + down + 34, ci = netUi("mxInter"), ca = netUi("mxIntra"), bg = T["cv-bg"] || "#ffffff", paths = "", labels = "", nodes = "";
+  draw.sort(function (p, q) { return (q.inf ? 1 : 0) - (p.inf ? 1 : 0); });
+  var placed = [], onCurve = function (p, at) { while (p.length > 1) p = p.slice(1).map(function (q, i) { return [p[i][0] + (q[0] - p[i][0]) * at, p[i][1] + (q[1] - p[i][1]) * at]; }); return p[0]; };
+  var freeAt = function (x, y, w) { return placed.every(function (q) { return Math.abs(q[0] - x) > (q[2] + w) / 2 + 1 || Math.abs(q[1] - y) > 15.5; }); };
+  draw.slice().reverse().forEach(function (e) {                 // where each number goes: the middle of its line, else the next free place along it
+    var xa = X[e.a], xb = X[e.b], h = hOf(e), ys = e.between ? y0 - 12 : yb, dir = e.between ? -1 : 1, w = 8 + 6.2 * String(e.n).length;
+    var pts = e.a === e.b ? [[xa - 9, ys], [xa - 22, ys + dir * h * 1.33], [xa + 22, ys + dir * h * 1.33], [xa + 9, ys]] : [[xa, ys], [(xa + xb) / 2, ys + dir * 2 * h], [xb, ys]];
+    var spot = null; [0.5, 0.36, 0.64, 0.25, 0.75, 0.16, 0.84].some(function (at) { var p = onCurve(pts, at); if (freeAt(p[0], p[1], w)) { spot = p; return true; } return false; });
+    spot = spot || onCurve(pts, 0.5); e.lx = spot[0]; e.ly = spot[1]; placed.push([spot[0], spot[1], w]);
+  });
+  draw.forEach(function (e) {
+    var xa = X[e.a], xb = X[e.b], h = hOf(e), ys = e.between ? y0 - 12 : yb, dir = e.between ? -1 : 1, lx = e.lx, ly = e.ly, d;
+    var sw = (e.inf ? 1.4 + Math.min(2.8, Math.sqrt(e.n) * 0.4) : 2.4 + Math.min(4.8, Math.sqrt(e.n) * 0.7)).toFixed(1), unit = e.unit || "residue pair";
+    if (e.a === e.b) d = "M" + (xa - 9) + " " + ys + " C" + (xa - 22) + " " + (ys + dir * h * 1.33) + " " + (xa + 22) + " " + (ys + dir * h * 1.33) + " " + (xa + 9) + " " + ys;
+    else d = "M" + xa + " " + ys + " Q" + (xa + xb) / 2 + " " + (ys + dir * 2 * h) + " " + xb + " " + ys;
+    var tip = esc(mxName(e.a) + (e.a === e.b ? " (the same module of two chains)" : " ↔ " + mxName(e.b)) + " · " + e.what + " · " + e.n + " " + unit + (e.n === 1 ? "" : "s") + " · " + e.how);
+    paths += '<path class="mp-arc mx-arc" d="' + d + '" stroke="' + e.col + '" stroke-width="' + sw + '"' + (e.inf ? ' stroke-dasharray="7 5"' : "") + (e.hid ? ' style="opacity:.4"' : "") + ' data-a="' + e.a + '" data-b="' + e.b + '"><title>' + tip + "</title></path>";
+    var t = String(e.n), w = 8 + 6.2 * t.length;
+    labels += '<g class="mx-lab mp-arc" data-a="' + e.a + '" data-b="' + e.b + '"><title>' + tip + '</title><rect x="' + (lx - w / 2) + '" y="' + (ly - 7.5) + '" width="' + w + '" height="15" rx="7.5" style="fill:' + bg + ";stroke:" + e.col + ";stroke-width:1.2" + (e.inf ? ";stroke-dasharray:3 2" : "") + '"/><text x="' + lx + '" y="' + (ly + 3.6) + '" text-anchor="middle" style="fill:' + e.col + ';font-weight:600">' + t + "</text></g>";
+  });
+  present.forEach(function (m) {
+    var cx = X[m], sub = MX.sub[m], nn = r.res[sub].node.filter(function (i) { return r.res[sub].mod[i] === m; }).length, ni = MP.prefs.mxInf ? (r.res[sub].node_inf || []).filter(function (i) { return r.res[sub].mod[i] === m; }).length : 0;
+    if (ni) ninf++;
+    nodes += '<g class="mp-nd" data-goto="' + m + '"><title>' + esc(mxName(m)) + '</title><rect x="' + (cx - pw[m] / 2) + '" y="' + (y0 - 11) + '" width="' + pw[m] + '" height="22" rx="11" style="fill:' + mxCol(m) + '"/><text x="' + cx + '" y="' + (y0 + 4) + '" text-anchor="middle" style="fill:#101418;font-weight:600">' + esc(nameOf(m)) + '</text><text class="sm" x="' + cx + '" y="' + (y0 + 25) + '" text-anchor="middle">' + nn + " NODE</text>" + (ni ? '<text class="sm" x="' + cx + '" y="' + (y0 + 36) + '" text-anchor="middle">+' + ni + " inf.</text>" : "") + "</g>";
+  });
+  if (two) mxSubs().forEach(function (s) { if (first[s] != null) nodes += '<text class="sm" x="' + first[s] + '" y="' + (y0 + (ninf ? 48 : 40)) + '" style="font-weight:700">' + esc(subName(s)) + "</text>"; });
+  var sv = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Links between the modules: interchain above, intrachain below">';
+  sv += '<text x="8" y="14" style="fill:' + ci + ';font-weight:700">INTERCHAIN · between chains' + (MX.any ? "" : " · none: every model of this tab has one chain") + "</text>";
+  sv += '<text x="8" y="' + (H - 8) + '" style="fill:' + ca + ';font-weight:700">INTRACHAIN · within one chain</text>';
+  return sv + paths + nodes + labels + "</svg>";
+}
+
+/* --- module tiles --- */
+function mxIntraLinks(r) {                                     // residue-level contacts between two modules of one chain (for the 3D tiles)
+  var out = [];
+  mxSubs().forEach(function (sub) {
+    var mod = r.res[sub].mod;
+    for (var i = 0; i < r.res[sub].n; i++) {
+      var mu = mod[i]; if (!mu) continue;
+      var list = partnersOf(r, sub, i);
+      for (var k = 0; k < list.length; k++) { var q = list[k]; if (q.kind > 1) continue; var mq = r.res[q.sub].mod[q.idx]; if (!mq || mq === mu) continue; out.push({ sub: sub, idx: i, q: q, mu: mu, mq: mq, net: "mxIntra" }); }
+    }
+  });
+  return out;
+}
+function mxTileSpec(r, sub, m, act, intra) {
+  var mod = r.res[sub].mod, nodeIdx = r.res[sub].node.filter(function (i) { return mod[i] === m; }), nset = {}; nodeIdx.forEach(function (i) { nset[i] = 1; });
+  var links = [], seenPk = {};
+  if (MP.prefs.mxInter) {
+    links = act.filter(function (l) { return l.sub === sub && nset[l.idx]; });
+    links.forEach(function (l) { seenPk[pairKey(l.sub, l.idx, l.q.sub, l.q.idx) + "_" + l.net] = 1; });
+    act.forEach(function (l) {                                // contacts made by the NODE residues of other modules onto this one (as the Modules window always drew them)
+      if (l.mq !== m || !l.mu || l.mu === m || l.q.sub !== sub) return;
+      var k = pairKey(l.sub, l.idx, l.q.sub, l.q.idx) + "_" + l.net; if (seenPk[k]) return; seenPk[k] = 1;
+      links.push({ sub: sub, idx: l.q.idx, q: Object.assign({}, l.q, { sub: l.sub, idx: l.idx, side: l.q.side === "i" ? "j" : "i" }), mu: m, mq: l.mu, net: l.net, rev: true });
+    });
+  }
+  var mine = intra.filter(function (l) { return l.sub === sub && l.mu === m; }), cut = 0;
+  if (mine.length > 300) { cut = mine.length; mine = mine.slice().sort(function (p, q) { return p.q.d - q.q.d; }).slice(0, 300); }
+  mine.forEach(function (l) { var o = Object.assign({}, l); o.rev = !nset[l.idx]; links.push(o); });
+  var qs = links.map(function (l) { return l.q; }), plan = planChains(r, { sub: sub }, qs, qs), main = plan[sub].main;
+  var slots = [{ sub: sub, pos: main, c: viewers[sub].chains[main], show: {} }], at = {}; at[sub + main] = 0; slots[0].show[m] = 1;
+  var nA = r.chainsA.length, nB = r.chainsB.length, tgs = links.map(function (l) {
+    var out = [];
+    targetsOf(l, sub, main, nA, nB).forEach(function (tg) {
+      var c = viewers[tg.sub].chains[tg.pos]; if (!c) return;
+      var k = tg.sub + tg.pos; if (at[k] == null) { if (slots.length >= LETM.length) return; at[k] = slots.length; slots.push({ sub: tg.sub, pos: tg.pos, c: c, show: {} }); }
+      out.push(at[k]);
+      var s = slots[at[k]]; if (l.mq && !(s.show[l.mq] === 1)) s.show[l.mq] = 0.5;
+    });
+    return out;
+  });
+  slots.forEach(function (s, i) { s.L = LETM[i]; });
+  var infIdx = (r.res[sub].node_inf || []).filter(function (i) { return mod[i] === m && !nset[i]; });
+  return { sub: sub, m: m, nodeIdx: nodeIdx, infIdx: infIdx, links: links, tgs: tgs, slots: slots, main: main, cut: cut };
+}
+function mxTileText(t, r, sub, m, edges, own) {
+  var mine = edges.filter(function (e) { return e.a === m || e.b === m; });
+  function row(between) {
+    var by = {}; mine.filter(function (e) { return e.between === between; }).forEach(function (e) { var mq = e.a === m ? e.b : e.a; if (!by[mq] || by[mq].inf) by[mq] = e; });
+    var ids = Object.keys(by).map(Number).sort(function (a, b) { return a - b; });
+    var h = '<div class="mx-row"><span class="mx-kind" style="color:' + netUi(between ? "mxInter" : "mxIntra") + '">' + (between ? "Interchain" : "Intrachain") + "</span>";
+    ids.forEach(function (mq) { var e = by[mq]; h += '<button class="chip' + (e.inf ? " mx-inf" : "") + (e.hid ? " mx-hid" : "") + '" data-goto="' + mq + '" title="' + esc(e.n + " " + (e.unit || "residue pair") + "s · " + e.how) + '"><i style="background:' + mxCol(mq) + '"></i>' + (mq === m ? "same module, other chain" : esc(mxName(mq))) + " <b>" + e.n + "</b></button>"; });
+    if (!ids.length) h += '<span class="muted">none</span>';
+    if (!between && own.within[m]) h += '<span class="muted" title="Residue pairs inside this module of one chain">· ' + own.within[m] + " inside the module</span>";
+    return h + "</div>";
+  }
+  t.conn.innerHTML = (MP.prefs.mxInter && MX.any ? row(true) : "") + (MP.prefs.mxIntra ? row(false) : "");
+  var sel = S.sel && S.sel.id === r.id ? S.sel : null, mod = r.res[sub].mod;
+  var chip = function (ix, inf) { return '<button class="rc' + (inf ? " mx-inf" : "") + '" data-sub="' + sub + '" data-idx="' + ix + '" aria-pressed="' + (!!sel && sel.sub === sub && sel.idx === ix) + '" title="' + esc(subName(sub) + " " + resLabel(r, sub, ix) + (inf ? " · inferred NODE" : " · NODE")) + '">' + esc(shortRes(r, sub, ix)) + "</button>"; };
+  var meas = r.res[sub].node.filter(function (i) { return mod[i] === m; }), inf = MP.prefs.mxInf ? (r.res[sub].node_inf || []).filter(function (i) { return mod[i] === m; }) : [];
+  var rule = String(S.meta.node_rule || S.meta.node_short || "").replace(/\s+/g, " ").replace(/^NODE\b[^:]{0,40}: /, "");      // each pack states its own NODE rule
+  var h = meas.length || inf.length ? '<span class="lbl" title="' + esc("NODE: " + (rule.length > 320 ? rule.slice(0, 320) + "…" : rule)) + '">NODE</span>' : "";
+  h += meas.slice(0, 40).map(function (ix) { return chip(ix, false); }).join("") + (meas.length > 40 ? '<span class="muted">+' + (meas.length - 40) + "</span>" : "");
+  h += inf.slice(0, 24).map(function (ix) { return chip(ix, true); }).join("") + (inf.length > 24 ? '<span class="muted">+' + (inf.length - 24) + " inferred</span>" : "");
+  t.nodes.innerHTML = h;
+}
+function mxTiles(r, present, edges, own, act) {
+  var info = modInfo(r), intra = MP.prefs.mxIntra && S.scopes.intra ? mxIntraLinks(r) : [];
+  Object.keys(MP.tiles).forEach(function (m) { MP.tiles[m].el.hidden = true; });
+  ["A", "B"].forEach(function (sub) {
+    var grp = $(sub === "A" ? "mpA" : "mpB"), row = grp.querySelector(".mp-row"), V = viewers[sub];
+    row.querySelectorAll(".mp-note").forEach(function (x) { x.remove(); });
+    if (mxSubs().indexOf(sub) < 0) { grp.hidden = true; return; }
+    grp.hidden = false;
+    grp.querySelector("h3").innerHTML = esc(subName(sub)) + (V.chains.length ? "<span>" + V.chains.length + " chain" + (V.chains.length === 1 ? "" : "s") + " in the model</span>" : "");
+    if (!V.chains.length) { var nt = document.createElement("div"); nt.className = "mp-note"; nt.textContent = "No model of " + subName(sub) + " for this entry: the diagram above shows inferred links only."; row.appendChild(nt); return; }
+    present.filter(function (m) { return MX.sub[m] === sub; }).forEach(function (m) {
+      var t = ensureTile(m); row.appendChild(t.el);
+      try {
+        var spec = mxTileSpec(r, sub, m, act, intra), mi = info[sub][m], mine = positionsOf(spec.slots[0].c, r.res[sub].mod, m);
+        t.spec = spec; t.sub = sub; t.el.hidden = false; t.el.style.setProperty("--mc", mxCol(m));
+        t.name.textContent = mxName(m); t.range.textContent = "res " + resnum(r, sub, mi[0]) + "–" + resnum(r, sub, mi[mi.length - 1]) + " · chain " + chainName(r, sub, spec.main);
+        t.cnt.textContent = spec.nodeIdx.length + " NODE" + (spec.infIdx.length && MP.prefs.mxInf ? " + " + spec.infIdx.length + " inferred" : "");
+        t.cnt.title = spec.cut ? "3D shows the 300 closest of " + spec.cut + " intrachain contacts of this module" : "";
+        mxTileText(t, r, sub, m, edges, own);
+        if (!mine.length) { t.ov.hidden = false; t.ov.textContent = "This module is not resolved in the structure model."; if (t.viewer) { t.viewer.clear(); t.viewer.render(); } t.key = null; t.job = null; return; }
+        t.ov.hidden = true; t.job = { r: r, sub: sub, m: m, spec: spec, own: mine }; t.dirty = true; if (t.vis) drawTile3D(t);
+      } catch (e) { t.ov.hidden = false; t.ov.textContent = "Could not draw this module: " + e.message; }
+    });
+  });
+}
+
+/* --- the Modules window --- */
+function mxLegend(r, all, anyHid) {
+  var el = $("mpInf"); if (!el) { el = document.createElement("div"); el.id = "mpInf"; el.className = "mp-inf"; $("mpNets").parentNode.insertBefore(el, $("mpNets").nextSibling); }
+  var line = function (dash) { return '<svg width="38" height="10" aria-hidden="true"><line x1="3" x2="35" y1="5" y2="5" stroke="currentColor" stroke-width="' + (dash ? 2 : 5.5) + '" stroke-linecap="round"' + (dash ? ' stroke-dasharray="6 5"' : "") + "/></svg>"; };
+  var h = '<span class="mp-key">' + line(false) + "RING-confirmed: found in this entry's own structure or model</span>" + '<span class="mp-key">' + line(true) + "inferred from related entries, not confirmed in this one</span>" +
+    (anyHid ? '<span class="mp-key"><svg width="38" height="10" aria-hidden="true" style="opacity:.4"><line x1="3" x2="35" y1="5" y2="5" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/></svg>faint: its contacts are all of types switched off in Partners</span>' : "") +
+    '<span class="mp-key">number on a line = residue pairs</span>' +
+    (mxNamedNets() ? '<span class="mp-note">Coloured lines: NODE contacts of a named network, every contact type (vdw included). Blue and orange lines and the module captions: residue pairs that pass the Partners chips.</span>' : "");
+  el.innerHTML = h + (mxClassNote ? mxClassNote(r, all) : "");
+}
+function mxModules(r, P) {
+  if (!MX.ready) mxInit();
+  var named = mxNamedNets(), all = nodeLinks(r), act = all.filter(function (l) { return !MP.prefs.off[l.net] || !named; }), netAll = named ? moduleGraph(all) : null, netG = named ? moduleGraph(act) : null;
+  var present = mxPresent(r), own = mxSum(r), every = mxEdges(r), edges = mxShown(every);
+  var pairs = function (bet) { var s = {}; edges.forEach(function (e) { if (e.between === bet) s[e.a + "-" + e.b] = e.inf; }); return s; }, pI = pairs(true), pW = pairs(false);
+  if (netG && MP.prefs.mxInter && S.scopes.inter) Object.keys(netG.edges).forEach(function (k) { pI[k] = false; });
+  var nI = Object.keys(pI).length, nW = Object.keys(pW).length, infI = Object.keys(pI).filter(function (k) { return pI[k]; }).length, infW = Object.keys(pW).filter(function (k) { return pW[k]; }).length;
+  if (window.__atlas && !window.__atlas.mx) window.__atlas.mx = { MX: MX, edges: mxEdges, sum: mxSum, arch: mxArchData, name: mxName };       // only with ?debug
+  $("mpSub").innerHTML = "<b>" + esc(r.label) + "</b> · " + esc(String(r.class).toLowerCase()) + " · " + esc(mxModel(r)) + " · links between modules: " + nI + " interchain" + (infI ? " (" + infI + " inferred)" : "") + ", " + nW + " intrachain" + (infW ? " (" + infW + " inferred)" : "");
+  var tog = function (k, label, col, tip, off) { return '<button class="chip" data-mxm="' + k + '" aria-pressed="' + (!!MP.prefs[k] && !off) + '"' + (off ? " disabled" : "") + ' title="' + esc(tip) + '">' + (col ? '<i style="background:' + col + '"></i>' : "") + label + "</button>"; };
+  var chips = tog("mxInter", "Interchain <b>" + nI + "</b>", netUi("mxInter"), MX.any ? "Links between chains (above the modules)" : "Every model of this tab has one chain: there are no contacts between chains", !MX.any) +
+    tog("mxIntra", "Intrachain <b>" + nW + "</b>", netUi("mxIntra"), "Links between the modules of one chain (below the modules)") + tog("mxInf", "Inferred", "", "Show the dashed, inferred links and NODE residues");
+  if (named && netAll) chips += Object.keys(netAll.nets).sort().map(function (n) { var on = !MP.prefs.off[n]; return '<button class="chip" data-net="' + esc(n) + '" aria-pressed="' + on + '" title="Show or hide the contacts of this network"><i style="background:' + netUi(n) + '"></i>' + esc(n) + " <b>" + netAll.nets[n] + "</b></button>"; }).join("");
+  $("mpNets").innerHTML = chips;
+  mxLegend(r, all, edges.some(function (e) { return e.hid; }));
+  mxArchRender(r);                                             // first, so the diagram knows the width left beside the panel
+  MX.draw = function () { var el = $("mpDiagram"); MX.dw = el.clientWidth; el.innerHTML = present.length ? mxDiagram(r, edges, present, Math.max(620, MX.dw - 24), netG, netAll) : ""; };
+  MX.draw();
+  if (!MX.ro && window.ResizeObserver) {                        // the diagram follows the width of its column (window resized, panel filled)
+    MX.ro = new ResizeObserver(function () { var el = $("mpDiagram"); if (MX.draw && el.clientWidth && Math.abs(el.clientWidth - MX.dw) > 24) { clearTimeout(MX.rt); MX.rt = setTimeout(function () { MX.draw(); }, 120); } });
+    MX.ro.observe($("mpDiagram"));
+  }
+  mxTiles(r, present, every.filter(function (e) { return MP.prefs.mxInf || !e.inf; }), own, act);
+}
+
+/* ---------------------------------------------------------------- the architectures of the whole tab (panel beside the diagram).  An entry's architecture = the set of module pairs
+   joined by at least k residue pairs in its own model, counted when the model has contacts in every module of the sequence (subunits with two or more modules). */
+function mxArchId(m) { return MX.merge[m] || m; }
+function mxParts(M) { return [M].concat(Object.keys(MX.merge).filter(function (y) { return MX.merge[y] === M; }).map(Number)); }
+function mxRequired(r) {                                        // modules (merged ones as one) with at least 20 residues here, on subunits that have two or more modules
+  var info = modInfo(r), out = [];
+  mxSubs().forEach(function (s) {
+    var mods = MX.aorder.filter(function (m) { return MX.sub[m] === s; }); if (mods.length < 2) return;
+    mods.forEach(function (M) { var n = 0; mxParts(M).forEach(function (m) { n += (info[s][m] || []).length; }); if (n >= 20) out.push(M); });
+  });
+  return out;
+}
+function mxFull(r) { if (!r.con.n) return false; var s = mxSum(r); return mxRequired(r).every(function (M) { return mxParts(M).some(function (m) { return s.res[m]; }); }); }
+function mxPattern(r, kind, k) {                                // the module pairs of one entry with at least k residue pairs, on the merged modules
+  var E = mxSum(r).E, pre = kind === "inter" ? "1:" : "0:", n = {};
+  Object.keys(E).forEach(function (x) {
+    if (x.indexOf(pre) !== 0) return; var q = x.slice(2).split("-"), a = mxArchId(+q[0]), b = mxArchId(+q[1]);
+    if (kind !== "inter" && a === b) return;                    // two parts of a merged module of one chain: inside the module
+    var p = Math.min(a, b) + "-" + Math.max(a, b); n[p] = (n[p] || 0) + E[x];
+  });
+  return Object.keys(n).filter(function (p) { return n[p] >= k; }).sort();
+}
+function mxTypeName(i) { var A = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"; return i < 26 ? A[i] : A[(Math.floor(i / 26) - 1) % 26] + A[i % 26] + (i >= 702 ? String(Math.floor(i / 702)) : ""); }
+function mxArchData() {
+  var kind = MX.any ? MP.prefs.mxKind : "intra", k = MP.prefs.mxMin, key = kind + "|" + k + "|" + mxKeyF();
+  if (MX.arch[key]) return MX.arch[key];
+  var withModel = S.rows.filter(function (r) { return r.con.n && (kind === "intra" || hasInter(r)); }), pool = withModel.filter(mxFull), by = {}, freq = {}, pat = {};
+  pool.forEach(function (r) {
+    var p = mxPattern(r, kind, k), s = p.join(","); pat[r.id] = s;
+    (by[s] = by[s] || { sig: s, pairs: p, rows: [] }).rows.push(r);
+    p.forEach(function (x) { freq[x] = (freq[x] || 0) + 1; });
+  });
+  var types = Object.keys(by).map(function (s) { return by[s]; }).sort(function (a, b) { return b.rows.length - a.rows.length || a.pairs.length - b.pairs.length || (a.sig < b.sig ? -1 : 1); });
+  types.forEach(function (t, i) { t.name = mxTypeName(i); });
+  var n = pool.length, H = 0, src = {}; types.forEach(function (t) { var f = t.rows.length / n; H -= f * Math.log(f); });
+  pool.forEach(function (r) { var s = mxModel(r); src[s] = (src[s] || 0) + 1; });
+  var sens = [1, 2, 3].map(function (v) { var s = {}; pool.forEach(function (x) { s[mxPattern(x, kind, v).join(",")] = 1; }); return Object.keys(s).length; });
+  return (MX.arch[key] = { kind: kind, k: k, pool: pool, types: types, freq: freq, n: n, eff: n ? Math.exp(H) : 0, single: types.filter(function (t) { return t.rows.length === 1; }).length, pat: pat, src: src, sens: sens, left: withModel.length - n });
+}
+function mxArcSvg(pairs, kind, W, opt) {                       // model diagram: the modules on a line, one arc per connection; opt.freq = {pair: fraction} draws the family model
+  opt = opt || {};
+  var mods = MX.aorder, n = mods.length, pad = opt.big ? 24 : 16, seam = 0, i; for (i = 1; i < n; i++) if (MX.sub[mods[i]] !== MX.sub[mods[i - 1]]) seam = opt.big ? 26 : 12;
+  var step = n > 1 ? (W - 2 * pad - seam) / (n - 1) : 0, X = {}, at = {}, xx = pad;
+  mods.forEach(function (m, i) { if (i) xx += step + (MX.sub[m] !== MX.sub[mods[i - 1]] ? seam : 0); X[m] = xx; at[m] = i; });
+  var unit = opt.big ? 12 : 6, base = opt.big ? 16 : 9, hi = base;
+  var list = pairs.map(function (p) { var q = p.split("-"); return { a: +q[0], b: +q[1], p: p }; }).filter(function (e) { return X[e.a] != null && X[e.b] != null; });
+  var hh = function (a, b) { return a === b ? base : base + unit * Math.abs(at[a] - at[b]); };
+  list.forEach(function (e) { e.h = hh(e.a, e.b); hi = Math.max(hi, e.h); });
+  (opt.lost || []).forEach(function (p) { var q = p.split("-"); hi = Math.max(hi, hh(+q[0], +q[1])); });
+  var y0 = hi + (opt.big ? 16 : 8), H = y0 + (opt.big ? 34 : 22), col = netUi(kind === "inter" ? "mxInter" : "mxIntra"), bg = T["cv-bg"] || "#ffffff", s = "", lab = "";
+  var arc = function (a, b, h, ys) { var xa = X[a], xb = X[b]; return a === b ? "M" + (xa - 6) + " " + ys + " C" + (xa - 16) + " " + (ys - h * 1.33) + " " + (xa + 16) + " " + (ys - h * 1.33) + " " + (xa + 6) + " " + ys : "M" + xa + " " + ys + " Q" + (xa + xb) / 2 + " " + (ys - 2 * h) + " " + xb + " " + ys; };
+  if (opt.freq) list.sort(function (x, y) { return opt.freq[x.p] - opt.freq[y.p]; });
+  list.forEach(function (e) {
+    var ys = y0 - (opt.big ? 9 : 5), f = opt.freq ? opt.freq[e.p] : 1, diff = opt.ref && opt.ref.indexOf(e.p) < 0, w = opt.freq ? 0.8 + 5 * f : diff ? 3 : 1.8, o = opt.freq ? 0.2 + 0.8 * f : 1;
+    var tip = esc(mxName(e.a) + " – " + mxName(e.b) + (opt.freq ? " · " + Math.round(100 * f) + " % of entries" : diff ? " · not in type A" : ""));
+    s += '<path d="' + arc(e.a, e.b, e.h, ys) + '" fill="none" stroke="' + (diff ? "var(--mx-plus)" : col) + '" stroke-width="' + w.toFixed(1) + '" stroke-opacity="' + o.toFixed(2) + '"><title>' + tip + "</title></path>";
+    if (opt.freq && opt.big && f >= 0.1) { var t = String(Math.round(100 * f)), bw = 8 + 5.6 * t.length, lx = (X[e.a] + X[e.b]) / 2, ly = ys - e.h; lab += '<g><title>' + tip + '</title><rect x="' + (lx - bw / 2) + '" y="' + (ly - 6.5) + '" width="' + bw + '" height="13" rx="6.5" style="fill:' + bg + ";stroke:" + col + ';stroke-width:.8"/><text x="' + lx + '" y="' + (ly + 3.4) + '" text-anchor="middle" style="fill:' + col + ';font:9.5px var(--f-sans)">' + t + "</text></g>"; }
+  });
+  (opt.lost || []).forEach(function (p) {                       // connections of type A that this type lacks
+    var q = p.split("-"), a = +q[0], b = +q[1]; if (X[a] == null || X[b] == null) return;
+    s += '<path d="' + arc(a, b, hh(a, b), y0 - 5) + '" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="2 3"><title>' + esc(mxName(a) + " – " + mxName(b) + " · in type A, missing here") + "</title></path>";
+  });
+  mods.forEach(function (m) {
+    var r = opt.big ? 9 : 5;
+    s += '<circle cx="' + X[m] + '" cy="' + y0 + '" r="' + r + '" style="fill:' + mxCol(m) + '"><title>' + esc((S.meta.homo ? "" : subName(MX.sub[m]) + " ") + mxName(m)) + "</title></circle>";
+    s += '<text x="' + X[m] + '" y="' + (y0 + (opt.big ? 22 : 15)) + '" text-anchor="middle" style="fill:var(--muted);font:' + (opt.big ? 9.5 : 8.5) + 'px var(--f-sans)">' + esc(opt.big && n <= 6 ? mxShort(m) : mxTiny(m)) + "</text>";
+  });
+  return '<svg class="mx-arcs" viewBox="0 0 ' + W + " " + (H + 2) + '" width="100%" role="img" aria-label="Module wiring diagram">' + s + lab + "</svg>";
+}
+function mxPairName(p) { var q = p.split("-"), a = +q[0], b = +q[1]; return a === b ? mxName(a) + " to its copy" : mxName(a) + "–" + mxName(b); }
+function mxWho(x) { var s = String(x.species || x.label || x.id).replace(/^(\w)[\w.]* (?=[a-z])/, "$1. "); return s.length > 26 ? s.slice(0, 25) + "…" : s; }
+function mxArchHTML(r) {
+  var D = mxArchData(), kind = D.kind, seg = function (v, t, off) { return '<button class="chip" data-mxa="kind:' + v + '" aria-pressed="' + (kind === v) + '"' + (off ? ' disabled title="Every model of this tab has one chain"' : "") + ">" + t + "</button>"; };
+  var h = '<div class="mx-ah"><h3>Architectures across this tab</h3><div class="mx-ahc">' + seg("intra", "Within a chain") + seg("inter", "Between chains", !MX.any) +
+    '<label class="muted">a connection = at least <select id="mxMin" aria-label="Residue pairs needed for a connection">' + [1, 2, 3].map(function (v) { return "<option" + (v === D.k ? " selected" : "") + ">" + v + "</option>"; }).join("") + "</select> residue pair(s)</label></div></div>";
+  if (!D.n) return h + '<p class="muted">No entry has a model that can be counted with these settings.</p>';
+  var A = D.types[0], stat = function (v, t, tip) { return '<div class="mx-stat" title="' + esc(tip) + '"><b>' + v + "</b><span>" + t + "</span></div>"; };
+  h += '<div class="mx-statrow">' + stat(D.types.length, "architecture types", "Distinct sets of module connections") + stat(D.n, "entries counted", "Entries whose own model has contacts in every module of the sequence") +
+    stat(Math.round(100 * A.rows.length / D.n) + " %", "share of type A", "Entries with the most common type") + stat(D.single, "types seen once", "Types held by a single entry") + stat(D.eff.toFixed(1), "effective types", "exp of the Shannon entropy of the type frequencies: the number of equally common types that would give the same diversity") + "</div>";
+  var pat = D.pat[r.id], mine = pat === undefined ? null : D.types.filter(function (t) { return t.sig === pat; })[0];
+  h += '<p class="mx-me">' + (mine ? "<b>" + esc(mxWho(r)) + "</b>: type " + mine.name : "<b>" + esc(mxWho(r)) + "</b>: no type (" + (!r.con.n ? "no model with contacts" : kind === "inter" && !hasInter(r) ? "its model has one chain" : "its model lacks contacts in at least one module") + ")") + "</p>";
+  var frac = {}; Object.keys(D.freq).forEach(function (p) { frac[p] = D.freq[p] / D.n; });
+  var all = Object.keys(frac), core = all.filter(function (p) { return frac[p] >= 0.9; }), vari = all.filter(function (p) { return frac[p] >= 0.1 && frac[p] < 0.9; }), rare = all.filter(function (p) { return frac[p] < 0.1; });
+  var byF = function (a, b) { return frac[b] - frac[a]; }, names = function (l) { return l.sort(byF).map(function (p) { return mxPairName(p) + " " + Math.round(100 * frac[p]) + " %"; }).join(", ") || "none"; };
+  h += "<h4>Family model</h4>" + mxArcSvg(all, kind, 520, { freq: frac, big: true }) + '<p class="muted mx-small">Line width and number = % of the ' + D.n + " entries with that connection.</p>";
+  h += '<dl class="mx-core"><dt>Shared core (≥ 90 %)</dt><dd>' + esc(names(core)) + "</dd><dt>Variable (10–90 %)</dt><dd>" + esc(names(vari)) + "</dd><dt>Rare (&lt; 10 %)</dt><dd>" + esc(names(rare)) + "</dd></dl>";
+  var show = MP.prefs.mxAll ? D.types.slice(0, 60) : D.types.slice(0, 6);
+  if (mine && show.indexOf(mine) < 0) show = show.concat([mine]);          // the type of the entry on screen is always there
+  h += "<h4>Types" + (show.length < D.types.length ? " (the " + (MP.prefs.mxAll ? 60 : 6) + " most common" + (mine && D.types.indexOf(mine) >= (MP.prefs.mxAll ? 60 : 6) ? " and this entry's" : "") + ")" : "") + '</h4><div class="mx-types">';
+  show.forEach(function (t) {
+    var cls = {}; t.rows.forEach(function (x) { cls[x.class] = (cls[x.class] || 0) + 1; });
+    var plus = t.pairs.filter(function (p) { return A.pairs.indexOf(p) < 0; }), lost = A.pairs.filter(function (p) { return t.pairs.indexOf(p) < 0; });
+    h += '<div class="mx-type' + (mine === t ? " cur" : "") + '"><div class="mx-th"><b>Type ' + t.name + "</b><span>" + t.rows.length + " entr" + (t.rows.length === 1 ? "y" : "ies") + " · " + Math.round(100 * t.rows.length / D.n) + " %</span></div>" +
+      mxArcSvg(t.pairs, kind, 260, t === A ? {} : { ref: A.pairs, lost: lost }) +
+      '<div class="mx-bar">' + Object.keys(cls).map(function (c) { return '<i style="flex:' + cls[c] + ";background:" + classColor({ class: c }) + '" title="' + esc(c + ": " + cls[c]) + '"></i>'; }).join("") + "</div>" +
+      '<div class="mx-diff">' + (t === A ? "the most common wiring · " + t.pairs.length + " connection" + (t.pairs.length === 1 ? "" : "s") : (plus.length ? '<span class="mx-p">+ ' + esc(plus.map(mxPairName).join(", ")) + "</span> " : "") + (lost.length ? '<span class="mx-m">− ' + esc(lost.map(mxPairName).join(", ")) + "</span>" : "")) + "</div>" +
+      '<div class="mx-ex">' + t.rows.slice(0, 3).map(function (x) { return '<button class="mx-row-b" data-mxr="' + esc(x.id) + '" title="Show this entry: ' + esc(x.label) + '">' + esc(mxWho(x)) + "</button>"; }).join("") + (t.rows.length > 3 ? '<span class="muted">+' + (t.rows.length - 3) + " more</span>" : "") + "</div></div>";
+  });
+  h += "</div>";
+  if (D.types.length > 6) h += '<button class="chip" data-mxa="all">' + (MP.prefs.mxAll ? "Show the 6 most common types" : D.types.length > 60 ? "Show the 60 most common of " + D.types.length + " types" : "Show all " + D.types.length + " types") + "</button>";
+  var classes = []; D.pool.forEach(function (x) { if (classes.indexOf(x.class) < 0) classes.push(x.class); });
+  h += '<h4>By class</h4><div class="mx-scroll"><table class="mx-tab"><tr><th>Class</th><th class="num">entries</th><th class="num">types</th><th class="num">type A</th></tr>' + classes.sort().map(function (c) {
+    var l = D.pool.filter(function (x) { return x.class === c; }), tp = {}; l.forEach(function (x) { tp[D.pat[x.id]] = 1; });
+    return '<tr><td><i class="mx-dot" style="background:' + classColor({ class: c }) + '"></i>' + esc(c) + '</td><td class="num">' + l.length + '</td><td class="num">' + Object.keys(tp).length + '</td><td class="num">' + Math.round(100 * l.filter(function (x) { return D.pat[x.id] === A.sig; }).length / l.length) + " %</td></tr>";
+  }).join("") + "</table></div>";
+  h += '<p class="muted mx-small">The number of types depends on how strict a connection is: ' + D.sens[0] + " / " + D.sens[1] + " / " + D.sens[2] + " types at 1 / 2 / 3 residue pairs. Counted: " +
+    esc(Object.keys(D.src).map(function (s) { return D.src[s] + " × " + s; }).join(", ")) + (D.left ? "; left out, a module without contacts: " + D.left : "") + ". " +
+    (kind === "inter" ? "Only multimeric models count, so read the types as examples, not as frequencies of the family." : "Predicted models are not measurements.") + " Contact types follow the Partners chips." +
+    (Object.keys(MX.merge).length ? " " + esc(Object.keys(MX.merge).map(function (y) { return mxName(+y); }).join(" and ")) + " are counted as part of " + esc(mxName(MX.merge[Object.keys(MX.merge)[0]])) + ", the single module some classes have there, so that all classes can be compared." : "") + "</p>";
+  return h;
+}
+function mxArchRender(r) {
+  var el = $("mpArch"); if (!el) return;
+  var draw = function () { var top = el.scrollTop; try { el.innerHTML = mxArchHTML(r); } catch (e) { el.innerHTML = '<p class="muted">The architectures could not be counted: ' + esc(e.message) + "</p>"; } el.scrollTop = top; };
+  var key = (MX.any ? MP.prefs.mxKind : "intra") + "|" + MP.prefs.mxMin + "|" + mxKeyF(), job = ++MX.job;
+  if (MX.arch[key]) { draw(); return; }
+  el.innerHTML = '<div class="mx-ah"><h3>Architectures across this tab</h3></div><p class="muted">Counting the module connections of every entry…</p>';
+  setTimeout(function () { if (job === MX.job) draw(); }, 40);
+}
+document.addEventListener("click", function (e) {
+  if (!e.target.closest) return;
+  var b = e.target.closest("[data-mxm]");
+  if (b) { var k = b.getAttribute("data-mxm"); MP.prefs[k] = !MP.prefs[k]; mpSave(); renderModules(); return; }
+  var a = e.target.closest("[data-mxa]");
+  if (a) { var v = a.getAttribute("data-mxa"); if (v === "all") MP.prefs.mxAll = !MP.prefs.mxAll; else { MP.prefs.mxKind = v.split(":")[1]; MP.prefs.mxAll = false; } mpSave(); if (S.cur) mxArchRender(S.cur); return; }
+  var w = e.target.closest("[data-mxr]");
+  if (w) { var r = S.byId[w.getAttribute("data-mxr")]; if (r) { S.sel = null; showRow(r).then(function () { renderInspector(); schedule(); }); } }
+});
+document.addEventListener("change", function (e) { if (e.target && e.target.id === "mxMin") { MP.prefs.mxMin = +e.target.value; mpSave(); if (S.cur) mxArchRender(S.cur); } });
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
 </script>
