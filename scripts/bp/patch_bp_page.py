@@ -51,5 +51,7 @@ rep('document.documentElement.setAttribute("data-sys", "cry");', 'document.docum
 rep("Maximum-likelihood trees of MotA, MotB and the concatenation, and the A-versus-B tanglegram", "Maximum-likelihood trees of the full protein and of each module, and tanglegrams between them")
 if 'name="claude:search"' not in t:
     rep("<title>BPPRC Atlas</title>", '<title>BPPRC Atlas</title>\n<meta name="claude:search" content="Atlas of the bacterial pesticidal proteins of the BPPRC database, one tab per class from Cry to Xpp. A reader browses alignments, 3D structure models, residue contacts, domains, trees, reconstructed ancestors and genome maps. Also a Bt toxin browser.">')
+if os.path.exists(os.path.join(SITE, "data", "all", "targets.json")):                  # All tab: window 'Insect targets' (bp10_targets.py)
+    t += "\n<script>\n" + open(os.path.join(SC, "bp", "targets_window.js"), encoding="utf-8").read() + "</script>\n"
 open(OUT, "w", encoding="utf-8", newline="").write(t)
 print("written", OUT, len(t), "tabs", [c for c, _, _ in CODES])

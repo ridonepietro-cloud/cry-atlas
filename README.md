@@ -27,6 +27,10 @@ protein folds, so columns are only comparable between related proteins. Every en
 tab, and the tab has no ancestors. It has two maximum-likelihood trees of all entries (structure-based and sequence-based; IQ-TREE, LG+G4). The merge keeps each class
 alignment fixed, which favours classes grouping together, and branching between unrelated folds has no evolutionary meaning.
 
+**Insect targets** (a button on the All tab): the insect species the entries are recorded as active on in BPPRC, as a tree with one column per class, and as a tanglegram
+against the toxin tree. A record given for a whole group (e.g. Cry1Ac) is shown on its first entry only; records for proteins without an Atlas entry and for non-insects
+are left out. Both trees are drawn as cladograms, and crossing lines are not a test of co-evolution.
+
 ## Layout
 | folder | content |
 |---|---|
@@ -42,6 +46,7 @@ Raw downloads (AlphaFold DB and PDB files, RING edge files, PAML / GRASP run fol
 * **BPPRC** (bpprc-db.org): names, sequences, domain boundaries, holotypes, structure table, specificity data (manually curated from papers and patents, each source cited there).
   Please cite BPPRC as described at https://www.bpprc-db.org/cite/ and check the original publication of any specificity record you rely on.
 * **AlphaFold DB** models (CC BY 4.0), **RCSB PDB** entries (CC0), **UniProt / UniParc** (CC BY 4.0), **NCBI** GenPept and nucleotide records (public data, NCBI usage policy).
+* **Open Tree of Life** (opentreeoflife.org): the insect species tree of the Insect targets window (induced subtree of the synthetic tree; names matched with its name service).
 * Tools: MAFFT, FoldMason, IQ-TREE, PAML (codeml), GRASP, RING 4.0 (academic licence; only the contact tables derived from it are in this repository), 3Dmol.js.
 * Alignments, trees, contacts and annotations here are computed from those sources and may contain errors; sequence differences between BPPRC and NCBI are listed in the row notes.
 
