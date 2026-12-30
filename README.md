@@ -24,7 +24,8 @@ Pipeline: `scripts/bp/`.
 ## The All tab
 All 1,012 entries of the 16 classes in one alignment: the class alignments (structure-based and sequence-based) merged with MAFFT `--merge`. The classes include unrelated
 protein folds, so columns are only comparable between related proteins. Every entry is shown as a single module, its contacts and NODE residues are those of its own class
-tab, and the tab has no trees or ancestors.
+tab, and the tab has no ancestors. It has two maximum-likelihood trees of all entries (structure-based and sequence-based; IQ-TREE, LG+G4). The merge keeps each class
+alignment fixed, which favours classes grouping together, and branching between unrelated folds has no evolutionary meaning.
 
 ## Layout
 | folder | content |
