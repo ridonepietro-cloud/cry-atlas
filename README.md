@@ -17,12 +17,12 @@ The page is a derivative of the NODE-MSA Atlas viewer (3Dmol.js for the structur
 functions that need that runtime (saved subsets, curation, comments, the save-file dialog) are inactive. Everything else runs in the browser.
 
 ## The other class tabs
-Alignments, structure models, contacts, genome maps, and (for classes with at least 4 sequences) trees and ancestors. Their domains are Pfam domains, not BPPRC annotations, so
-some module labels are approximate. They have no species tree, activity data or Cry-specific layers. Mtx and Spp have no trees; Mcf has a structure for 1 of 6 entries.
+Alignments, structure models, contacts, genome maps, and (for classes with at least 4 sequences) trees and ancestors (ancestors are computed from the BPPRC entries only). Their domains are Pfam domains, not BPPRC annotations, so
+some module labels are approximate. They have no species tree, activity data or Cry-specific layers. Mtx and Spp have trees only because of their added homologs; Mcf has a structure for 1 of 6 entries.
 Pipeline: `scripts/bp/`.
 
 ## The All tab
-All 1,012 entries of the 16 classes in one alignment: the class alignments (structure-based and sequence-based) merged with MAFFT `--merge`. The classes include unrelated
+All 1,722 entries of the 16 classes (1,012 from BPPRC plus 710 structural homologs) in one alignment: the class alignments (structure-based and sequence-based) merged with MAFFT `--merge`. The classes include unrelated
 protein folds, so columns are only comparable between related proteins. Every entry is shown as a single module, its contacts and NODE residues are those of its own class
 tab, and the tab has no ancestors. It has two maximum-likelihood trees of all entries (structure-based and sequence-based; IQ-TREE, LG+G4). The merge keeps each class
 alignment fixed, which favours classes grouping together, and branching between unrelated folds has no evolutionary meaning.
@@ -30,6 +30,12 @@ alignment fixed, which favours classes grouping together, and branching between 
 **Insect targets** (a button on the All tab): the insect species the entries are recorded as active on in BPPRC, as a tree with one column per class, and as a tanglegram
 against the toxin tree. A record given for a whole group (e.g. Cry1Ac) is shown on its first entry only; records for proteins without an Atlas entry and for non-insects
 are left out. Both trees are drawn as cladograms, and crossing lines are not a test of co-evolution.
+
+## Structural homologs (Foldseek)
+Each class tab also holds **structural homologs** that are not BPPRC entries, marked *Homolog* (710 in total). Foldseek searched the PDB and AlphaFold DB with full-length
+structures and with single domains: up to 30 hits per class, plus every further domain hit with at least 40 % identity, probability 0.99 or higher, E-value 1e-5 or lower and
+80 % of the domain covered (identical sequences once). Each homolog's information panel says how it was found. A structural match is **not evidence of pesticidal
+activity**. Pipeline: `scripts/fs/`.
 
 ## Layout
 | folder | content |

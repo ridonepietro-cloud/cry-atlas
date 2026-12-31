@@ -617,29 +617,30 @@ html[data-main="trees"] #msaPanel { height: max(640px, calc(100vh - 100px)); }
 .domcard .dc-sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
 html[data-sys="cry"] #fpToggle, html[data-sys="cry"] #fpPanel, html[data-sys="cry"] [data-c="hyd"], html[data-sys="cry"] [data-c="hydw"], html[data-sys="cry"] [data-c="hydx"], html[data-sys="cry"] [data-scope="inter"], html[data-sys="cry"] [data-layer="plug"], html[data-sys="cry"] #plugFilter { display: none !important; }
 html[data-pack]:not([data-pack="cry"]) #stBtn, html[data-pack]:not([data-pack="cry"]) [data-layer="marks"] { display: none !important; }
+:root { --c-hom: #a0703c; }
 </style>
 
 <div id="app">
   <header class="bar pad">
     <h1>BPPRC Atlas <span class="stamp" style="font-weight:400">bacterial pesticidal proteins of the BPPRC database</span></h1>
     <nav class="tabs" role="tablist" aria-label="System" id="sysTabs" style="flex-wrap:wrap">
-      <button role="tab" aria-selected="true" data-sys="cry" title="Cry: 3-domain Cry toxins, 670 distinct sequences">Cry</button>
-      <button role="tab" aria-selected="false" data-sys="app" title="App: alpha-helical pesticidal proteins, 13 distinct sequences">App</button>
-      <button role="tab" aria-selected="false" data-sys="cyt" title="Cyt: Cyt toxins, 33 distinct sequences">Cyt</button>
-      <button role="tab" aria-selected="false" data-sys="gpp" title="Gpp: aegerolysin-like proteins, 7 distinct sequences">Gpp</button>
-      <button role="tab" aria-selected="false" data-sys="mcf" title="Mcf: Mcf-like toxins, 6 distinct sequences">Mcf</button>
-      <button role="tab" aria-selected="false" data-sys="mpf" title="Mpf: MAC / perforin family, 5 distinct sequences">Mpf</button>
-      <button role="tab" aria-selected="false" data-sys="mpp" title="Mpp: ETX / MTX2-type proteins, 44 distinct sequences">Mpp</button>
-      <button role="tab" aria-selected="false" data-sys="mtx" title="Mtx: Mtx1-like proteins, 2 distinct sequences">Mtx</button>
-      <button role="tab" aria-selected="false" data-sys="pra" title="Pra: Photorhabdus insect-related toxin A, 9 distinct sequences">Pra</button>
-      <button role="tab" aria-selected="false" data-sys="prb" title="Prb: Photorhabdus insect-related toxin B, 9 distinct sequences">Prb</button>
-      <button role="tab" aria-selected="false" data-sys="spp" title="Spp: sphaericolysin-like proteins, 3 distinct sequences">Spp</button>
-      <button role="tab" aria-selected="false" data-sys="tpp" title="Tpp: Toxin_10 (Bin) family, 32 distinct sequences">Tpp</button>
-      <button role="tab" aria-selected="false" data-sys="vip" title="Vip: Vip3 proteins, 121 distinct sequences">Vip</button>
-      <button role="tab" aria-selected="false" data-sys="vpa" title="Vpa: Vip2-type component, 17 distinct sequences">Vpa</button>
-      <button role="tab" aria-selected="false" data-sys="vpb" title="Vpb: binding component of Vip1/Vip2 and Vip4, 25 distinct sequences">Vpb</button>
-      <button role="tab" aria-selected="false" data-sys="xpp" title="Xpp: not yet assigned to a homology group, 16 distinct sequences">Xpp</button>
-      <button role="tab" aria-selected="false" data-sys="all" title="All: every entry of every class in one alignment, 1012 distinct sequences">All</button>
+      <button role="tab" aria-selected="true" data-sys="cry" title="Cry: 3-domain Cry toxins, 670 distinct sequences + 30 Foldseek structural homologs">Cry</button>
+      <button role="tab" aria-selected="false" data-sys="app" title="App: alpha-helical pesticidal proteins, 13 distinct sequences + 30 Foldseek structural homologs">App</button>
+      <button role="tab" aria-selected="false" data-sys="cyt" title="Cyt: Cyt toxins, 33 distinct sequences + 30 Foldseek structural homologs">Cyt</button>
+      <button role="tab" aria-selected="false" data-sys="gpp" title="Gpp: aegerolysin-like proteins, 7 distinct sequences + 30 Foldseek structural homologs">Gpp</button>
+      <button role="tab" aria-selected="false" data-sys="mcf" title="Mcf: Mcf-like toxins, 6 distinct sequences + 30 Foldseek structural homologs">Mcf</button>
+      <button role="tab" aria-selected="false" data-sys="mpf" title="Mpf: MAC / perforin family, 5 distinct sequences + 30 Foldseek structural homologs">Mpf</button>
+      <button role="tab" aria-selected="false" data-sys="mpp" title="Mpp: ETX / MTX2-type proteins, 44 distinct sequences + 30 Foldseek structural homologs">Mpp</button>
+      <button role="tab" aria-selected="false" data-sys="mtx" title="Mtx: Mtx1-like proteins, 2 distinct sequences + 30 Foldseek structural homologs">Mtx</button>
+      <button role="tab" aria-selected="false" data-sys="pra" title="Pra: Photorhabdus insect-related toxin A, 9 distinct sequences + 30 Foldseek structural homologs">Pra</button>
+      <button role="tab" aria-selected="false" data-sys="prb" title="Prb: Photorhabdus insect-related toxin B, 9 distinct sequences + 30 Foldseek structural homologs">Prb</button>
+      <button role="tab" aria-selected="false" data-sys="spp" title="Spp: sphaericolysin-like proteins, 3 distinct sequences + 30 Foldseek structural homologs">Spp</button>
+      <button role="tab" aria-selected="false" data-sys="tpp" title="Tpp: Toxin_10 (Bin) family, 32 distinct sequences + 30 Foldseek structural homologs">Tpp</button>
+      <button role="tab" aria-selected="false" data-sys="vip" title="Vip: Vip3 proteins, 121 distinct sequences + 30 Foldseek structural homologs">Vip</button>
+      <button role="tab" aria-selected="false" data-sys="vpa" title="Vpa: Vip2-type component, 17 distinct sequences + 30 Foldseek structural homologs">Vpa</button>
+      <button role="tab" aria-selected="false" data-sys="vpb" title="Vpb: binding component of Vip1/Vip2 and Vip4, 25 distinct sequences + 30 Foldseek structural homologs">Vpb</button>
+      <button role="tab" aria-selected="false" data-sys="xpp" title="Xpp: not yet assigned to a homology group, 16 distinct sequences + 30 Foldseek structural homologs">Xpp</button>
+      <button role="tab" aria-selected="false" data-sys="all" title="All: every entry of every class in one alignment, 1012 distinct sequences + 480 Foldseek structural homologs">All</button>
     </nav>
     <button class="chip" id="stBtn" aria-pressed="false" title="GTDB species tree of the species that BPPRC / NCBI name as source of the Cry entries, with one ring per Cry class; a click on a box lists the entries of that species and class and opens their structures">Species tree</button>
     <span class="stamp" id="stamp"></span>
@@ -867,13 +868,14 @@ function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function 
 function b64bytes(s) { var bin = atob(s), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
 function toast(msg, ms) { var t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(function () { t.hidden = true; }, ms || 3500); }
 function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem("atlas." + k)); localStorage.setItem("atlas." + k, JSON.stringify(v)); } catch (e) { return null; } }
+function unpackSeqs(d) { if (d.rle) { Object.keys(d.seqs).forEach(function (k) { d.seqs[k] = d.seqs[k].replace(/\d+/g, function (n) { return "-".repeat(+n); }); }); d.rle = 0; } return d.seqs; }
 function fetchJSON(url, tries) {
   return fetch(url, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status + " for " + url); return r.json(); })
     .catch(function (e) { if (tries > 1) return new Promise(function (res) { setTimeout(res, 900); }).then(function () { return fetchJSON(url, tries - 1); }); throw e; });
 }
 function readTokens() {
   var cs = getComputedStyle(document.documentElement), g = function (n) { return cs.getPropertyValue(n).trim(); };
-  ["bg", "panel", "ink", "muted", "line", "accent", "warn", "cv-bg", "cv-occ", "cv-exp", "cv-hl", "cv-grid", "cv-ink", "cv-muted", "cv-pick", "c-chunky", "c-compact", "c-shared", "c-trans", "c-cis", "c-fam", "c-fam2", "c-fam3", "c-fam4", "c-fam5", "c-fam6", "c-fam7", "c-fam8", "m9", "m10",
+  ["bg", "panel", "ink", "muted", "line", "accent", "warn", "cv-bg", "cv-occ", "cv-exp", "cv-hl", "cv-grid", "cv-ink", "cv-muted", "cv-pick", "c-chunky", "c-compact", "c-hom", "c-shared", "c-trans", "c-cis", "c-fam", "c-fam2", "c-fam3", "c-fam4", "c-fam5", "c-fam6", "c-fam7", "c-fam8", "m9", "m10",
     "t-hbond", "t-ionic", "t-pipistack", "t-pication", "t-pihbond", "t-vdw", "t-ssbond", "t-other", "m1", "m2", "m3", "m4", "m5", "m6", "m7", "m8"].forEach(function (n) { T[n] = g("--" + n); });
   T.mod = [null, T.m1, T.m2, T.m3, T.m4, T.m5, T.m6, T.m7, T.m8, T.m9, T.m10];
   T.type = { HBOND: T["t-hbond"], IONIC: T["t-ionic"], PIPISTACK: T["t-pipistack"], PICATION: T["t-pication"], PIHBOND: T["t-pihbond"], VDW: T["t-vdw"], SSBOND: T["t-ssbond"], OTHER: T["t-other"] };
@@ -892,7 +894,7 @@ var AA_GROUP = { A: 0, V: 0, L: 0, I: 0, M: 0, F: 1, W: 1, Y: 1, S: 2, T: 2, N: 
 var AA_COL = ["#4e79a7", "#8f6fb5", "#59a14f", "#e15759", "#f28e2b", "#9c9c9c"];
 
 /* ---------------------------------------------------------------- data loading */
-var FAMTOK = { GldLM: "c-fam", TolQR: "c-fam2", ExbBD: "c-fam3", Unclassified: "c-fam4" };
+var FAMTOK = { GldLM: "c-fam", TolQR: "c-fam2", ExbBD: "c-fam3", Unclassified: "c-fam4", Homolog: "c-hom" };
 function famColor(r) { var fc = ftColour(r); if (fc) return fc; return r && r.class === "CHUNKY" ? T["c-chunky"] : r && r.class === "COMPACT" ? T["c-compact"] : T[FAMTOK[r && r.class] || "c-fam4"]; }
 function sysUi() {                                         // everything that differs between the systems of the tab bar (called once, after the pack is loaded)
   document.documentElement.setAttribute("data-sys", "cry"); document.documentElement.setAttribute("data-pack", PACK); try { var lp0 = store("packs") || {}; if (lp0[SYS] !== PACK) { lp0[SYS] = PACK; store("packs", lp0); } store("sys", SYS); } catch (e) { }
@@ -902,7 +904,7 @@ function sysUi() {                                         // everything that di
   var fams = []; S.rows.forEach(function (r) { if (fams.indexOf(r.class) < 0) fams.push(r.class); });
   fams.forEach(function (c) { if (!(c in S.cls)) S.cls[c] = true; });
   if (S.meta.irm && S.meta.irm.groups) { var pal18 = ["c-fam", "c-fam2", "c-fam3", "c-fam4", "c-fam5", "c-fam6", "c-fam7", "c-fam8", "c-fam9", "c-fam10", "c-fam11", "c-fam12", "c-fam13", "c-fam14", "c-fam15", "c-fam16", "c-fam17", "c-fam18"]; S.meta.irm.groups.forEach(function (g, i) { if (!FAMTOK[g]) FAMTOK[g] = pal18[i % pal18.length]; }); }
-  if (PACK === "all") fams.forEach(function (c, i) { FAMTOK[c] = "c-fam" + (i ? i + 1 : ""); });
+  if (PACK === "all") fams.forEach(function (c, i) { if (c !== "Homolog") FAMTOK[c] = "c-fam" + (i ? i + 1 : ""); });
   var pal = ["c-fam", "c-fam2", "c-fam3", "c-fam4", "c-fam5", "c-fam6", "c-fam7", "c-fam8"], used = {}; fams.forEach(function (c) { if (FAMTOK[c]) used[FAMTOK[c]] = true; });
   fams.slice().sort().forEach(function (c) { if (FAMTOK[c]) return; var f = pal.filter(function (p) { return !used[p]; })[0] || pal[pal.length - 1]; FAMTOK[c] = f; used[f] = true; });
   var first = document.querySelector("[data-cls]"), g = first && first.parentNode;
@@ -940,7 +942,7 @@ function loadSystem(sys) {
   return Promise.all(["meta.json", "rows.json", "aln_structural.json", "residues.json", "contacts.json"].map(function (f) { return fetchJSON(base + f, 3); })).then(function (d) {
     S.meta = d[0]; S.rows = d[1]; S.base = base;
     S.frames = {}; S.meta.frames.forEach(function (f) { S.frames[f.id] = { id: f.id, label: f.label, file: f.file, width: f.width, split: f.split, split2: f.split2 || f.width, kind: f.kind, seqs: null, built: false }; });
-    S.frames.struct.seqs = d[2].seqs;
+    S.frames.struct.seqs = unpackSeqs(d[2]);
     var resd = d[3], cont = d[4];
     S.rows.forEach(function (r, k) {
       r.k = k; S.byId[r.id] = r;
@@ -976,7 +978,7 @@ function decodeContacts(b64) {
 function ensureFrame(fid) {
   var F = S.frames[fid];
   if (F.seqs) return Promise.resolve(F);
-  return fetchJSON(S.base + F.file, 3).then(function (d) { F.seqs = d.seqs; return F; });
+  return fetchJSON(S.base + F.file, 3).then(function (d) { F.seqs = unpackSeqs(d); return F; });
 }
 function buildFrame(F) {
   if (F.built) return F;
